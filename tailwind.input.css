@@ -1,0 +1,185 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base styling & smooth transitions */
+
+    body {
+
+      background-color: #FFF9F2;
+
+      color: #3A3238;
+
+      font-family: 'Nunito', sans-serif;
+
+      background-image: radial-gradient(#F7C5CC 0.75px, transparent 0.75px);
+
+      background-size: 26px 26px;
+
+      background-attachment: fixed;
+
+    }
+
+
+
+
+    h1, h2, h3, h4, .font-display {
+
+      font-family: 'Quicksand', sans-serif;
+
+    }
+
+
+
+
+    /* Smooth tab panel fade-in */
+
+    .tab-panel {
+
+      display: none;
+
+      animation: fadeIn 0.35s ease;
+
+    }
+
+    .tab-panel.active {
+
+      display: block;
+
+    }
+
+
+
+
+    @keyframes fadeIn {
+
+      from { opacity: 0; transform: translateY(8px); }
+
+      to { opacity: 1; transform: translateY(0); }
+
+    }
+
+
+
+
+    /* Hide scrollbar for horizontal nav on mobile */
+
+    .no-scrollbar::-webkit-scrollbar {
+
+      display: none;
+
+    }
+
+    .no-scrollbar {
+
+      -ms-overflow-style: none;
+
+      scrollbar-width: none;
+
+    }
+
+
+
+
+    /* Subtle polaroid tilt */
+
+    .polaroid:nth-child(odd) {
+
+      transform: rotate(-1.2deg);
+
+    }
+
+    .polaroid:nth-child(even) {
+
+      transform: rotate(1.2deg);
+
+    }
+
+    .polaroid:hover {
+
+      transform: rotate(0deg) translateY(-4px);
+
+    }
+
+
+
+
+    /* Envelope card hover lift */
+
+    .envelope-card {
+
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+    }
+
+    .envelope-card:hover {
+
+      transform: translateY(-5px) scale(1.01);
+
+      box-shadow: 0 14px 28px rgba(58, 50, 56, 0.12);
+
+    }
+
+
+
+
+    /* Floating paper inside Feelings Jar */
+
+    @keyframes floatSlow {
+
+      0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+
+      50% { transform: translateY(-4px) rotate(calc(var(--rot, 0deg) + 3deg)); }
+
+    }
+
+    .jar-note {
+
+      animation: floatSlow 4s ease-in-out infinite;
+
+    }
+
+
+
+
+    /* Custom modal backdrop */
+
+    .modal-backdrop {
+
+      background: rgba(58, 50, 56, 0.35);
+
+      backdrop-filter: blur(4px);
+
+    }
+
+
+
+
+    /* Toast notification */
+
+    #toast {
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    /* Original beagle-and-notebook visual motif */
+    .beagle-mark {
+      border: 2px solid rgba(58, 50, 56, 0.12);
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.85), rgba(255, 216, 177, 0.55)),
+        #FFFDFA;
+      box-shadow: 0 6px 16px rgba(58, 50, 56, 0.10);
+    }
+
+    :focus-visible {
+      outline: 3px solid #8A6F64;
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }

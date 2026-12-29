@@ -1,1291 +1,966 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+
+<html lang="en">
+
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2685.6">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px 'Helvetica Neue'}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px 'Helvetica Neue'; min-height: 15.0px}
-    span.s1 {font: 13.0px 'Zapf Dingbats'}
-  </style>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Nini's Cozy Scrapbook</title>
+  <meta name="theme-color" content="#FFF9F2">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐶</text></svg>">
+
+
+
+
+  <link rel="stylesheet" href="styles.css">
+
+  <meta name="description" content="A cozy digital scrapbook for memories, letters, diary entries, and shared moments">
 </head>
-<body>
-<p class="p1">&lt;!DOCTYPE html&gt;</p>
-<p class="p1">&lt;html lang="en"&gt;</p>
-<p class="p1">&lt;head&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Our Cozy Scrapbook&lt;/title&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Google Fonts: Quicksand &amp; Nunito for a warm, rounded feel --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;link rel="preconnect" href="https://fonts.googleapis.com" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;link</p>
-<p class="p1"><span class="Apple-converted-space">    </span>href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;family=Quicksand:wght@500;600;700&amp;display=swap"</p>
-<p class="p1"><span class="Apple-converted-space">    </span>rel="stylesheet"</p>
-<p class="p1"><span class="Apple-converted-space">  </span>/&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Tailwind CSS --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>tailwind.config = {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>theme: {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>extend: {</p>
-<p class="p1"><span class="Apple-converted-space">          </span>colors: {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>cream: '#FFF9F2',</p>
-<p class="p1"><span class="Apple-converted-space">            </span>blush: '#F7C5CC',</p>
-<p class="p1"><span class="Apple-converted-space">            </span>peach: '#FFD8B1',</p>
-<p class="p1"><span class="Apple-converted-space">            </span>sage: '#B8D8BA',</p>
-<p class="p1"><span class="Apple-converted-space">            </span>charcoal: '#3A3238',</p>
-<p class="p1"><span class="Apple-converted-space">            </span>softwhite: '#FFFDFA',</p>
-<p class="p1"><span class="Apple-converted-space">            </span>lavender: '#E2D4F0',</p>
-<p class="p1"><span class="Apple-converted-space">            </span>butter: '#FFF1B5'</p>
-<p class="p1"><span class="Apple-converted-space">          </span>},</p>
-<p class="p1"><span class="Apple-converted-space">          </span>fontFamily: {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>display: ['Quicksand', 'sans-serif'],</p>
-<p class="p1"><span class="Apple-converted-space">            </span>body: ['Nunito', 'sans-serif']</p>
-<p class="p1"><span class="Apple-converted-space">          </span>},</p>
-<p class="p1"><span class="Apple-converted-space">          </span>boxShadow: {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>soft: '0 8px 24px rgba(58, 50, 56, 0.06)',</p>
-<p class="p1"><span class="Apple-converted-space">            </span>card: '0 10px 30px rgba(58, 50, 56, 0.08)',</p>
-<p class="p1"><span class="Apple-converted-space">            </span>polaroid: '0 8px 20px rgba(58, 50, 56, 0.12)'</p>
-<p class="p1"><span class="Apple-converted-space">          </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>};</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Base styling &amp; smooth transitions */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>body {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background-color: #FFF9F2;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: #3A3238;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-family: 'Nunito', sans-serif;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background-image: radial-gradient(#F7C5CC 0.75px, transparent 0.75px);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background-size: 26px 26px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background-attachment: fixed;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>h1, h2, h3, h4, .font-display {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-family: 'Quicksand', sans-serif;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Smooth tab panel fade-in */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.tab-panel {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>animation: fadeIn 0.35s ease;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.tab-panel.active {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: block;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>@keyframes fadeIn {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>from { opacity: 0; transform: translateY(8px); }</p>
-<p class="p1"><span class="Apple-converted-space">      </span>to { opacity: 1; transform: translateY(0); }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Hide scrollbar for horizontal nav on mobile */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.no-scrollbar::-webkit-scrollbar {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: none;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.no-scrollbar {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>-ms-overflow-style: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>scrollbar-width: none;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Subtle polaroid tilt */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.polaroid:nth-child(odd) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transform: rotate(-1.2deg);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.polaroid:nth-child(even) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transform: rotate(1.2deg);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.polaroid:hover {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transform: rotate(0deg) translateY(-4px);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Envelope card hover lift */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.envelope-card {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transition: transform 0.25s ease, box-shadow 0.25s ease;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.envelope-card:hover {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transform: translateY(-5px) scale(1.01);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 14px 28px rgba(58, 50, 56, 0.12);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Floating paper inside Feelings Jar */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>@keyframes floatSlow {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }</p>
-<p class="p1"><span class="Apple-converted-space">      </span>50% { transform: translateY(-4px) rotate(calc(var(--rot, 0deg) + 3deg)); }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.jar-note {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>animation: floatSlow 4s ease-in-out infinite;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Custom modal backdrop */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.modal-backdrop {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(58, 50, 56, 0.35);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>backdrop-filter: blur(4px);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* Toast notification */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>#toast {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transition: opacity 0.3s ease, transform 0.3s ease;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
-<p class="p1">&lt;/head&gt;</p>
-<p class="p1">&lt;body class="min-h-screen flex flex-col"&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Top Header &amp; Navigation --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;header class="sticky top-0 z-30 bg-cream/90 backdrop-blur-md border-b border-blush/40 shadow-sm"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="max-w-5xl mx-auto px-4 pt-4 pb-3"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex items-center gap-3"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="w-10 h-10 rounded-2xl bg-blush/60 flex items-center justify-center text-xl shadow-sm"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>🌸</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;h1 class="text-xl sm:text-2xl font-bold text-charcoal leading-tight"&gt;Our Cozy Scrapbook&lt;/h1&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-xs sm:text-sm text-charcoal/65"&gt;A little corner for memories, notes &amp; good vibes&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;button</p>
-<p class="p1"><span class="Apple-converted-space">          </span>onclick="openConfirmModal('Reset all scrapbook data back to the starter samples?', resetAllData)"</p>
-<p class="p1"><span class="Apple-converted-space">          </span>class="self-start sm:self-auto text-xs font-semibold text-charcoal/60 hover:text-charcoal bg-softwhite border border-blush/50 px-3 py-1.5 rounded-full transition"</p>
-<p class="p1"><span class="Apple-converted-space">          </span>title="Reset to starter data"</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>↺ Reset Demo Data</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Smooth Tab Navigation --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;nav class="flex gap-2 overflow-x-auto no-scrollbar pb-1" aria-label="Scrapbook sections"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;button data-tab="home" class="tab-btn whitespace-nowrap px-4 py-2 rounded-full text-sm font-bold transition bg-blush text-charcoal shadow-sm"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>✨ Home &amp; Highlight</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;button data-tab="timeline" class="tab-btn whitespace-nowrap px-4 py-2 rounded-full text-sm font-bold transition bg-softwhite text-charcoal/75 hover:bg-peach/40"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>📅 Timeline</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;button data-tab="letters" class="tab-btn whitespace-nowrap px-4 py-2 rounded-full text-sm font-bold transition bg-softwhite text-charcoal/75 hover:bg-peach/40"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>💌 Open When...</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;button data-tab="diary" class="tab-btn whitespace-nowrap px-4 py-2 rounded-full text-sm font-bold transition bg-softwhite text-charcoal/75 hover:bg-peach/40"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>📔 Time Capsule</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;button data-tab="jar" class="tab-btn whitespace-nowrap px-4 py-2 rounded-full text-sm font-bold transition bg-softwhite text-charcoal/75 hover:bg-peach/40"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>🫙 Feelings Jar</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;button data-tab="points" class="tab-btn whitespace-nowrap px-4 py-2 rounded-full text-sm font-bold transition bg-softwhite text-charcoal/75 hover:bg-peach/40"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>🏆 Points &amp; Dares</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/nav&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/header&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Main Content Container --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8"&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- ==========================================</p>
-<p class="p1"><span class="Apple-converted-space">         </span>1. HOME &amp; HIGHLIGHT OF THE MONTH</p>
-<p class="p1"><span class="Apple-converted-space">         </span>========================================== --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="tab-home" class="tab-panel active space-y-6"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Featured Highlight Card --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="bg-softwhite rounded-3xl p-6 sm:p-8 shadow-card border border-blush/50 relative overflow-hidden"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-peach/30 blur-2xl pointer-events-none"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="absolute -bottom-10 -left-10 w-40 h-40 rounded-full bg-sage/30 blur-2xl pointer-events-none"&gt;&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="relative flex flex-col md:flex-row gap-6 items-center"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;!-- Spotlight Visual / Photo Placeholder --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="w-full md:w-64 shrink-0"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="highlight-image-wrap" class="aspect-square rounded-2xl bg-gradient-to-br from-blush/40 via-peach/40 to-sage/40 border-4 border-white shadow-polaroid flex flex-col items-center justify-center p-4 text-center overflow-hidden"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;!-- Populated by JS --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;!-- Spotlight Content --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex-1 text-center md:text-left space-y-3"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="inline-flex items-center gap-2 bg-peach/50 text-charcoal px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;span&gt;🌟 Highlight of the Month&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;span id="highlight-month-badge"&gt;December 2026&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;h2 id="highlight-title" class="text-2xl sm:text-3xl font-bold text-charcoal"&gt;&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;p id="highlight-quote" class="text-charcoal/80 italic text-base sm:text-lg leading-relaxed"&gt;&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;p id="highlight-note" class="text-sm text-charcoal/70"&gt;&lt;/p&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="pt-3 flex flex-wrap justify-center md:justify-start gap-3"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;button</p>
-<p class="p1"><span class="Apple-converted-space">                </span>onclick="openEditHighlightModal()"</p>
-<p class="p1"><span class="Apple-converted-space">                </span>class="bg-charcoal text-cream hover:bg-charcoal/90 px-5 py-2.5 rounded-full text-sm font-bold transition shadow-sm"</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>✏️ Edit Highlight</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;button</p>
-<p class="p1"><span class="Apple-converted-space">                </span>onclick="switchTab('timeline')"</p>
-<p class="p1"><span class="Apple-converted-space">                </span>class="bg-sage/70 hover:bg-sage text-charcoal px-5 py-2.5 rounded-full text-sm font-bold transition"</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>View Timeline →</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Quick Overview Stats --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onclick="switchTab('timeline')" class="bg-softwhite rounded-2xl p-4 shadow-soft border border-peach/50 text-left hover:-translate-y-0.5 transition"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="text-2xl mb-1"&gt;📸&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div id="stat-memories" class="text-2xl font-bold text-charcoal"&gt;0&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="text-xs font-semibold text-charcoal/65"&gt;Saved Memories&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onclick="switchTab('letters')" class="bg-softwhite rounded-2xl p-4 shadow-soft border border-blush/50 text-left hover:-translate-y-0.5 transition"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="text-2xl mb-1"&gt;💌&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div id="stat-letters" class="text-2xl font-bold text-charcoal"&gt;0&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="text-xs font-semibold text-charcoal/65"&gt;Open When Letters&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onclick="switchTab('jar')" class="bg-softwhite rounded-2xl p-4 shadow-soft border border-sage/60 text-left hover:-translate-y-0.5 transition"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="text-2xl mb-1"&gt;🫙&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div id="stat-jar" class="text-2xl font-bold text-charcoal"&gt;0&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="text-xs font-semibold text-charcoal/65"&gt;Notes in Jar&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onclick="switchTab('points')" class="bg-softwhite rounded-2xl p-4 shadow-soft border border-lavender text-left hover:-translate-y-0.5 transition"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="text-2xl mb-1"&gt;🏆&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div id="stat-leader" class="text-lg font-bold text-charcoal truncate"&gt;Tie!&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="text-xs font-semibold text-charcoal/65"&gt;Current Leader&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Archive Preview of Past Months --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="bg-softwhite rounded-3xl p-6 shadow-soft border border-peach/40"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex items-center justify-between mb-4"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3 class="text-lg font-bold text-charcoal"&gt;🗂️ Past Months Archive&lt;/h3&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="text-xs font-semibold text-charcoal/55"&gt;Previous highlights saved automatically&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="highlight-archive-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;!-- Populated by JS --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- ==========================================</p>
-<p class="p1"><span class="Apple-converted-space">         </span>2. MEMORY TIMELINE &amp; CALENDAR</p>
-<p class="p1"><span class="Apple-converted-space">         </span>========================================== --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="tab-timeline" class="tab-panel space-y-6"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;h2 class="text-2xl font-bold text-charcoal"&gt;📅 Memory Timeline &amp; Calendar&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="text-sm text-charcoal/70"&gt;Polaroid placeholders for future photos and favorite moments.&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;button</p>
-<p class="p1"><span class="Apple-converted-space">          </span>onclick="toggleEl('add-memory-form')"</p>
-<p class="p1"><span class="Apple-converted-space">          </span>class="bg-peach hover:bg-peach/80 text-charcoal font-bold px-5 py-2.5 rounded-full text-sm shadow-sm transition self-start sm:self-auto"</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>+ Add a Memory</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Add Memory Form --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;form id="add-memory-form" class="hidden bg-softwhite rounded-3xl p-6 shadow-soft border border-peach/60 space-y-4"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3 class="font-bold text-lg text-charcoal"&gt;Log a New Memory&lt;/h3&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="grid grid-cols-1 sm:grid-cols-2 gap-4"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;label class="block text-xs font-bold text-charcoal/70 mb-1"&gt;Title *&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;input id="mem-title" type="text" required placeholder="e.g., First coffee hangout" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-peach/60 focus:outline-none focus:ring-2 focus:ring-blush" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;label class="block text-xs font-bold text-charcoal/70 mb-1"&gt;Date *&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;input id="mem-date" type="date" required class="w-full px-4 py-2.5 rounded-xl bg-cream border border-peach/60 focus:outline-none focus:ring-2 focus:ring-blush" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="grid grid-cols-1 sm:grid-cols-2 gap-4"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;label class="block text-xs font-bold text-charcoal/70 mb-1"&gt;Emoji / Icon (if no photo yet)&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;input id="mem-emoji" type="text" maxlength="4" placeholder="☕" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-peach/60 focus:outline-none focus:ring-2 focus:ring-blush" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;label class="block text-xs font-bold text-charcoal/70 mb-1"&gt;Image URL (optional)&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;input id="mem-image" type="url" placeholder="https://..." class="w-full px-4 py-2.5 rounded-xl bg-cream border border-peach/60 focus:outline-none focus:ring-2 focus:ring-blush" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="block text-xs font-bold text-charcoal/70 mb-1"&gt;Note / Caption *&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;textarea id="mem-note" rows="2" required placeholder="What made this day memorable?" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-peach/60 focus:outline-none focus:ring-2 focus:ring-blush"&gt;&lt;/textarea&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex gap-3 justify-end"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;button type="button" onclick="toggleEl('add-memory-form')" class="px-4 py-2 rounded-full text-sm font-bold text-charcoal/60 hover:bg-cream"&gt;Cancel&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;button type="submit" class="bg-sage hover:bg-sage/80 text-charcoal font-bold px-6 py-2 rounded-full text-sm shadow-sm"&gt;Save Memory&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/form&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Polaroid Grid --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="timeline-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 pt-2"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Populated by JS --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- ==========================================</p>
-<p class="p1"><span class="Apple-converted-space">         </span>3. "OPEN WHEN..." LETTERS</p>
-<p class="p1"><span class="Apple-converted-space">         </span>========================================== --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="tab-letters" class="tab-panel space-y-6"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;h2 class="text-2xl font-bold text-charcoal"&gt;💌 "Open When..." Letters&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="text-sm text-charcoal/70"&gt;Tap any envelope below to open a lighthearted note whenever you need one.&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;button</p>
-<p class="p1"><span class="Apple-converted-space">          </span>onclick="toggleEl('add-letter-form')"</p>
-<p class="p1"><span class="Apple-converted-space">          </span>class="bg-blush hover:bg-blush/80 text-charcoal font-bold px-5 py-2.5 rounded-full text-sm shadow-sm transition self-start sm:self-auto"</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>+ Add Custom Letter</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Add Letter Form --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;form id="add-letter-form" class="hidden bg-softwhite rounded-3xl p-6 shadow-soft border border-blush/60 space-y-4"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3 class="font-bold text-lg text-charcoal"&gt;Write a New "Open When..." Letter&lt;/h3&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="grid grid-cols-1 sm:grid-cols-3 gap-4"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="sm:col-span-2"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;label class="block text-xs font-bold text-charcoal/70 mb-1"&gt;Envelope Title *&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;input id="let-title" type="text" required placeholder="e.g., Open when you ace a test" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush/60 focus:outline-none focus:ring-2 focus:ring-blush" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;label class="block text-xs font-bold text-charcoal/70 mb-1"&gt;Emoji&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;input id="let-emoji" type="text" maxlength="4" placeholder="🎉" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush/60 focus:outline-none focus:ring-2 focus:ring-blush" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="block text-xs font-bold text-charcoal/70 mb-1"&gt;Letter Message *&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;textarea id="let-body" rows="3" required placeholder="Write something warm, funny, or encouraging..." class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush/60 focus:outline-none focus:ring-2 focus:ring-blush"&gt;&lt;/textarea&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex gap-3 justify-end"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;button type="button" onclick="toggleEl('add-letter-form')" class="px-4 py-2 rounded-full text-sm font-bold text-charcoal/60 hover:bg-cream"&gt;Cancel&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;button type="submit" class="bg-blush hover:bg-blush/80 text-charcoal font-bold px-6 py-2 rounded-full text-sm shadow-sm"&gt;Seal Envelope&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/form&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Envelope Grid --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="letters-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Populated by JS --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- ==========================================</p>
-<p class="p1"><span class="Apple-converted-space">         </span>4. MINI DIARY / TIME CAPSULE</p>
-<p class="p1"><span class="Apple-converted-space">         </span>========================================== --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="tab-diary" class="tab-panel space-y-6"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 class="text-2xl font-bold text-charcoal"&gt;📔 Mini Diary &amp; Time Capsule&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="text-sm text-charcoal/70"&gt;Jot down short notes about your day. Set an optional unlock date to keep future entries sealed until then!&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- New Entry Form --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;form id="add-diary-form" class="bg-softwhite rounded-3xl p-6 shadow-soft border border-sage/60 space-y-4"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="grid grid-cols-1 sm:grid-cols-3 gap-4"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;label class="block text-xs font-bold text-charcoal/70 mb-1"&gt;Your Name *&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;input id="diary-author" type="text" required placeholder="e.g., Sam" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-sage/60 focus:outline-none focus:ring-2 focus:ring-sage" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;label class="block text-xs font-bold text-charcoal/70 mb-1"&gt;Entry Date *&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;input id="diary-date" type="date" required class="w-full px-4 py-2.5 rounded-xl bg-cream border border-sage/60 focus:outline-none focus:ring-2 focus:ring-sage" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;label class="block text-xs font-bold text-charcoal/70 mb-1"&gt;Unlock Date (optional)&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;input id="diary-unlock" type="date" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-sage/60 focus:outline-none focus:ring-2 focus:ring-sage" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="block text-xs font-bold text-charcoal/70 mb-1"&gt;Diary Note *&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;textarea id="diary-note" rows="3" required placeholder="What happened today? What do you want to remember next month?" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-sage/60 focus:outline-none focus:ring-2 focus:ring-sage"&gt;&lt;/textarea&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex justify-end"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;button type="submit" class="bg-sage hover:bg-sage/80 text-charcoal font-bold px-6 py-2.5 rounded-full text-sm shadow-sm transition"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>Lock / Save Entry</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/form&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Diary Entries List --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="diary-list" class="space-y-4"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Populated by JS --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- ==========================================</p>
-<p class="p1"><span class="Apple-converted-space">         </span>5. FEELINGS JAR</p>
-<p class="p1"><span class="Apple-converted-space">         </span>========================================== --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="tab-jar" class="tab-panel space-y-6"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 class="text-2xl font-bold text-charcoal"&gt;🫙 The Feelings Jar&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="text-sm text-charcoal/70"&gt;Drop a folded note inside anytime something is on your mind—grateful, silly, stressed, or just wanting to talk.&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Visual Interactive Jar --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bg-softwhite rounded-3xl p-6 shadow-card border border-blush/40 flex flex-col items-center"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;!-- Jar Lid --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="w-36 h-6 rounded-t-xl bg-peach border-2 border-charcoal/15 shadow-sm z-10"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="w-40 h-3 rounded-full bg-charcoal/10 -mt-1 z-10"&gt;&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;!-- Jar Body --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="relative w-full max-w-xs h-72 bg-gradient-to-b from-white/90 via-cream/60 to-sage/20 border-4 border-white rounded-b-[3rem] rounded-t-2xl shadow-inner overflow-hidden flex flex-wrap-reverse content-start justify-center gap-2 p-5 -mt-1"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="absolute top-3 left-4 w-3 h-28 bg-white/60 rounded-full blur-[1px] pointer-events-none"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="jar-visual-notes" class="flex flex-wrap-reverse justify-center gap-2 w-full z-10"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;!-- Colored folded paper notes rendered by JS --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="mt-6 flex flex-wrap justify-center gap-3"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button</p>
-<p class="p1"><span class="Apple-converted-space">              </span>onclick="pullRandomJarNote()"</p>
-<p class="p1"><span class="Apple-converted-space">              </span>class="bg-blush hover:bg-blush/80 text-charcoal font-bold px-6 py-2.5 rounded-full text-sm shadow-sm transition"</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>✨ Pull a Note</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;p id="jar-count-label" class="mt-3 text-xs font-semibold text-charcoal/60"&gt;&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Drop a Note Form --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;form id="add-jar-form" class="bg-softwhite rounded-3xl p-6 shadow-soft border border-sage/50 space-y-4"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3 class="text-lg font-bold text-charcoal"&gt;Drop a Folded Note Inside&lt;/h3&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;label class="block text-xs font-bold text-charcoal/70 mb-2"&gt;Pick a Mood / Paper Color&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="grid grid-cols-2 sm:grid-cols-3 gap-2"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;label class="cursor-pointer"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="radio" name="jar-mood" value="happy" checked class="peer hidden" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="peer-checked:ring-2 peer-checked:ring-charcoal bg-butter/80 px-3 py-2 rounded-xl text-xs font-bold text-center"&gt;😊 Happy&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;label class="cursor-pointer"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="radio" name="jar-mood" value="grateful" class="peer hidden" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="peer-checked:ring-2 peer-checked:ring-charcoal bg-sage/80 px-3 py-2 rounded-xl text-xs font-bold text-center"&gt;🌿 Grateful&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;label class="cursor-pointer"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="radio" name="jar-mood" value="soft" class="peer hidden" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="peer-checked:ring-2 peer-checked:ring-charcoal bg-blush/80 px-3 py-2 rounded-xl text-xs font-bold text-center"&gt;💗 Soft / Sweet&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;label class="cursor-pointer"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="radio" name="jar-mood" value="vent" class="peer hidden" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="peer-checked:ring-2 peer-checked:ring-charcoal bg-lavender/90 px-3 py-2 rounded-xl text-xs font-bold text-center"&gt;☁️ On My Mind&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;label class="cursor-pointer"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="radio" name="jar-mood" value="silly" class="peer hidden" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="peer-checked:ring-2 peer-checked:ring-charcoal bg-peach/90 px-3 py-2 rounded-xl text-xs font-bold text-center"&gt;🤪 Silly&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;label class="block text-xs font-bold text-charcoal/70 mb-1"&gt;Your Message *&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;textarea id="jar-message" rows="4" required placeholder="Write whatever you'd like to drop into the jar..." class="w-full px-4 py-2.5 rounded-xl bg-cream border border-sage/60 focus:outline-none focus:ring-2 focus:ring-blush"&gt;&lt;/textarea&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;button type="submit" class="w-full bg-charcoal text-cream hover:bg-charcoal/90 font-bold py-2.5 rounded-full text-sm shadow-sm transition"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>Fold &amp; Drop into Jar</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/form&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- ==========================================</p>
-<p class="p1"><span class="Apple-converted-space">         </span>6. POINTS, DARES &amp; REWARDS TRACKER</p>
-<p class="p1"><span class="Apple-converted-space">         </span>========================================== --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="tab-points" class="tab-panel space-y-6"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;h2 class="text-2xl font-bold text-charcoal"&gt;🏆 Points, Dares &amp; Rewards&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="text-sm text-charcoal/70"&gt;A friendly monthly scoreboard for mini challenges, quizzes, and fun tie-breakers.&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;button</p>
-<p class="p1"><span class="Apple-converted-space">          </span>onclick="openConfirmModal('Reset both scores back to 0 for the new month?', resetScores)"</p>
-<p class="p1"><span class="Apple-converted-space">          </span>class="bg-softwhite border border-blush/70 hover:bg-blush/30 text-charcoal font-bold px-4 py-2 rounded-full text-xs transition self-start sm:self-auto"</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>↺ Reset Month Scores</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Winner / Tie-Breaker Banner --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="winner-banner" class="bg-gradient-to-r from-peach/70 via-blush/60 to-sage/60 rounded-3xl p-5 text-center shadow-soft border border-white"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Populated by JS --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Scoreboard Cards --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="grid grid-cols-1 sm:grid-cols-2 gap-6"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Player 1 --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bg-softwhite rounded-3xl p-6 shadow-card border border-blush/50 flex flex-col items-center gap-4"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;input</p>
-<p class="p1"><span class="Apple-converted-space">            </span>id="p1-name"</p>
-<p class="p1"><span class="Apple-converted-space">            </span>type="text"</p>
-<p class="p1"><span class="Apple-converted-space">            </span>aria-label="Player 1 name"</p>
-<p class="p1"><span class="Apple-converted-space">            </span>class="text-center font-display font-bold text-xl text-charcoal bg-transparent border-b-2 border-transparent focus:border-blush focus:outline-none px-2 py-1 rounded"</p>
-<p class="p1"><span class="Apple-converted-space">          </span>/&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div id="p1-score" class="text-6xl font-display font-bold text-charcoal"&gt;0&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex items-center gap-3"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onclick="updateScore(1, -1)" class="w-12 h-12 rounded-full bg-cream border border-blush hover:bg-blush/40 text-2xl font-bold transition"&gt;-&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onclick="updateScore(1, 1)" class="w-14 h-14 rounded-full bg-blush hover:bg-blush/80 text-2xl font-bold shadow-sm transition"&gt;+&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Player 2 --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bg-softwhite rounded-3xl p-6 shadow-card border border-sage/60 flex flex-col items-center gap-4"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;input</p>
-<p class="p1"><span class="Apple-converted-space">            </span>id="p2-name"</p>
-<p class="p1"><span class="Apple-converted-space">            </span>type="text"</p>
-<p class="p1"><span class="Apple-converted-space">            </span>aria-label="Player 2 name"</p>
-<p class="p1"><span class="Apple-converted-space">            </span>class="text-center font-display font-bold text-xl text-charcoal bg-transparent border-b-2 border-transparent focus:border-sage focus:outline-none px-2 py-1 rounded"</p>
-<p class="p1"><span class="Apple-converted-space">          </span>/&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div id="p2-score" class="text-6xl font-display font-bold text-charcoal"&gt;0&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex items-center gap-3"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onclick="updateScore(2, -1)" class="w-12 h-12 rounded-full bg-cream border border-sage hover:bg-sage/40 text-2xl font-bold transition"&gt;-&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onclick="updateScore(2, 1)" class="w-14 h-14 rounded-full bg-sage hover:bg-sage/80 text-2xl font-bold shadow-sm transition"&gt;+&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Editable Dares &amp; Rewards Lists --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="grid grid-cols-1 md:grid-cols-2 gap-6"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Silly Dares --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bg-softwhite rounded-3xl p-6 shadow-soft border border-peach/60 space-y-4"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3 class="text-lg font-bold text-charcoal"&gt;🎲 Silly Dares (for the runner-up)&lt;/h3&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;form onsubmit="addListItem(event, 'dares', 'new-dare-input')" class="flex gap-2"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;input id="new-dare-input" type="text" required placeholder="Add a lighthearted dare..." class="flex-1 px-3 py-2 rounded-xl bg-cream border border-peach/60 text-sm focus:outline-none focus:ring-2 focus:ring-peach" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button type="submit" class="bg-peach hover:bg-peach/80 font-bold px-4 py-2 rounded-xl text-sm"&gt;Add&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/form&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;ul id="dares-list" class="space-y-2"&gt;&lt;/ul&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Fun Rewards --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bg-softwhite rounded-3xl p-6 shadow-soft border border-sage/60 space-y-4"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3 class="text-lg font-bold text-charcoal"&gt;🎁 Fun Rewards (for the winner)&lt;/h3&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;form onsubmit="addListItem(event, 'rewards', 'new-reward-input')" class="flex gap-2"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;input id="new-reward-input" type="text" required placeholder="Add a fun reward..." class="flex-1 px-3 py-2 rounded-xl bg-cream border border-sage/60 text-sm focus:outline-none focus:ring-2 focus:ring-sage" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button type="submit" class="bg-sage hover:bg-sage/80 font-bold px-4 py-2 rounded-xl text-sm"&gt;Add&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/form&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;ul id="rewards-list" class="space-y-2"&gt;&lt;/ul&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/main&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Subtle Footer --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;footer class="text-center py-6 px-4 text-xs text-charcoal/55"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>Made with care • Everything saves automatically in your browser's local storage.</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/footer&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- ==========================================</p>
-<p class="p1"><span class="Apple-converted-space">       </span>GENERIC MODAL OVERLAY</p>
-<p class="p1"><span class="Apple-converted-space">       </span>========================================== --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="modal-overlay" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" onclick="closeModalOnBackdrop(event)"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="modal-box" class="bg-softwhite rounded-3xl max-w-md w-full p-6 shadow-card border border-blush/50 relative max-h-[90vh] overflow-y-auto"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-cream hover:bg-blush/40 flex items-center justify-center text-sm font-bold text-charcoal/70"&gt;<span class="s1">✕</span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="modal-content"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Toast Notification --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="toast" class="fixed bottom-5 right-5 z-50 bg-charcoal text-cream px-5 py-3 rounded-2xl text-sm font-bold shadow-card opacity-0 translate-y-4 pointer-events-none"&gt;&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- ==========================================</p>
-<p class="p1"><span class="Apple-converted-space">       </span>JAVASCRIPT &amp; STATE MANAGEMENT</p>
-<p class="p1"><span class="Apple-converted-space">       </span>========================================== --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const STORAGE_KEY = 'cozy_scrapbook_v1';</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// Friendly starter data so the site feels alive right away</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const defaultData = {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>highlight: {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>month: 'December 2026',</p>
-<p class="p1"><span class="Apple-converted-space">        </span>title: 'Finally Talking Properly &amp; Laughing for Hours',</p>
-<p class="p1"><span class="Apple-converted-space">        </span>quote: '"Some conversations just make the whole week feel a little lighter."',</p>
-<p class="p1"><span class="Apple-converted-space">        </span>note: 'Starting our digital scrapbook to keep track of fun moments, inside jokes, and future hangouts.',</p>
-<p class="p1"><span class="Apple-converted-space">        </span>emoji: '☕✨',</p>
-<p class="p1"><span class="Apple-converted-space">        </span>image: ''</p>
-<p class="p1"><span class="Apple-converted-space">      </span>},</p>
-<p class="p1"><span class="Apple-converted-space">      </span>archive: [</p>
-<p class="p1"><span class="Apple-converted-space">        </span>{</p>
-<p class="p1"><span class="Apple-converted-space">          </span>month: 'November 2026',</p>
-<p class="p1"><span class="Apple-converted-space">          </span>title: 'The Month It All Started',</p>
-<p class="p1"><span class="Apple-converted-space">          </span>quote: '"Glad we started actually talking."',</p>
-<p class="p1"><span class="Apple-converted-space">          </span>emoji: '🍂'</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">      </span>],</p>
-<p class="p1"><span class="Apple-converted-space">      </span>memories: [</p>
-<p class="p1"><span class="Apple-converted-space">        </span>{</p>
-<p class="p1"><span class="Apple-converted-space">          </span>id: 'm1',</p>
-<p class="p1"><span class="Apple-converted-space">          </span>date: '2026-12-12',</p>
-<p class="p1"><span class="Apple-converted-space">          </span>title: 'Our First Long Chat',</p>
-<p class="p1"><span class="Apple-converted-space">          </span>note: 'Somehow talked way past midnight and forgot to check the clock.',</p>
-<p class="p1"><span class="Apple-converted-space">          </span>emoji: '🌙',</p>
-<p class="p1"><span class="Apple-converted-space">          </span>image: ''</p>
-<p class="p1"><span class="Apple-converted-space">        </span>},</p>
-<p class="p1"><span class="Apple-converted-space">        </span>{</p>
-<p class="p1"><span class="Apple-converted-space">          </span>id: 'm2',</p>
-<p class="p1"><span class="Apple-converted-space">          </span>date: '2026-12-20',</p>
-<p class="p1"><span class="Apple-converted-space">          </span>title: 'Future Coffee / Boba Run',</p>
-<p class="p1"><span class="Apple-converted-space">          </span>note: 'Placeholder polaroid for the first photo we eventually take together!',</p>
-<p class="p1"><span class="Apple-converted-space">          </span>emoji: '🧋',</p>
-<p class="p1"><span class="Apple-converted-space">          </span>image: ''</p>
-<p class="p1"><span class="Apple-converted-space">        </span>},</p>
-<p class="p1"><span class="Apple-converted-space">        </span>{</p>
-<p class="p1"><span class="Apple-converted-space">          </span>id: 'm3',</p>
-<p class="p1"><span class="Apple-converted-space">          </span>date: '2026-12-29',</p>
-<p class="p1"><span class="Apple-converted-space">          </span>title: 'Built This Scrapbook',</p>
-<p class="p1"><span class="Apple-converted-space">          </span>note: 'Late-night project turned into a cozy little corner of the internet.',</p>
-<p class="p1"><span class="Apple-converted-space">          </span>emoji: '💻',</p>
-<p class="p1"><span class="Apple-converted-space">          </span>image: ''</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">      </span>],</p>
-<p class="p1"><span class="Apple-converted-space">      </span>letters: [</p>
-<p class="p1"><span class="Apple-converted-space">        </span>{</p>
-<p class="p1"><span class="Apple-converted-space">          </span>id: 'l1',</p>
-<p class="p1"><span class="Apple-converted-space">          </span>emoji: '😮‍💨',</p>
-<p class="p1"><span class="Apple-converted-space">          </span>title: "Open when you're having a long day",</p>
-<p class="p1"><span class="Apple-converted-space">          </span>body: "Take a deep breath and unclench your jaw! Whatever made today exhausting doesn't get to ruin your night. Go grab a comfy drink, put on your favorite playlist, and remember you're doing great."</p>
-<p class="p1"><span class="Apple-converted-space">        </span>},</p>
-<p class="p1"><span class="Apple-converted-space">        </span>{</p>
-<p class="p1"><span class="Apple-converted-space">          </span>id: 'l2',</p>
-<p class="p1"><span class="Apple-converted-space">          </span>emoji: '🥱',</p>
-<p class="p1"><span class="Apple-converted-space">          </span>title: "Open when you're bored",</p>
-<p class="p1"><span class="Apple-converted-space">          </span>body: "Quick challenge: think of the most random food combination you'd actually defend in court, and text it to me. Also, you could add a new silly dare to the Points tab!"</p>
-<p class="p1"><span class="Apple-converted-space">        </span>},</p>
-<p class="p1"><span class="Apple-converted-space">        </span>{</p>
-<p class="p1"><span class="Apple-converted-space">          </span>id: 'l3',</p>
-<p class="p1"><span class="Apple-converted-space">          </span>emoji: '😂',</p>
-<p class="p1"><span class="Apple-converted-space">          </span>title: "Open when you need a laugh",</p>
-<p class="p1"><span class="Apple-converted-space">          </span>body: "Why don't scientists trust atoms? Because they make up everything! Okay, maybe that was a 4/10 joke, so here's a reminder of the time we laughed over literally nothing."</p>
-<p class="p1"><span class="Apple-converted-space">        </span>},</p>
-<p class="p1"><span class="Apple-converted-space">        </span>{</p>
-<p class="p1"><span class="Apple-converted-space">          </span>id: 'l4',</p>
-<p class="p1"><span class="Apple-converted-space">          </span>emoji: '🌌',</p>
-<p class="p1"><span class="Apple-converted-space">          </span>title: "Open when you can't sleep",</p>
-<p class="p1"><span class="Apple-converted-space">          </span>body: "Put your phone brightness down, drink a sip of water, and pick a random movie you've already seen ten times to replay in your head. Tomorrow is a fresh day—hope you get some good rest."</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">      </span>],</p>
-<p class="p1"><span class="Apple-converted-space">      </span>diary: [</p>
-<p class="p1"><span class="Apple-converted-space">        </span>{</p>
-<p class="p1"><span class="Apple-converted-space">          </span>id: 'd1',</p>
-<p class="p1"><span class="Apple-converted-space">          </span>author: 'Alex',</p>
-<p class="p1"><span class="Apple-converted-space">          </span>date: '2026-12-29',</p>
-<p class="p1"><span class="Apple-converted-space">          </span>unlockDate: '',</p>
-<p class="p1"><span class="Apple-converted-space">          </span>note: 'Putting together this scrapbook tonight. Excited to fill it up with actual memories and funny notes over the next few months!'</p>
-<p class="p1"><span class="Apple-converted-space">        </span>},</p>
-<p class="p1"><span class="Apple-converted-space">        </span>{</p>
-<p class="p1"><span class="Apple-converted-space">          </span>id: 'd2',</p>
-<p class="p1"><span class="Apple-converted-space">          </span>author: 'Alex',</p>
-<p class="p1"><span class="Apple-converted-space">          </span>date: '2026-12-29',</p>
-<p class="p1"><span class="Apple-converted-space">          </span>unlockDate: '2027-01-31',</p>
-<p class="p1"><span class="Apple-converted-space">          </span>note: 'Future time capsule note: Hope January treated us kindly and we crossed at least one thing off our hangout ideas list!'</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">      </span>],</p>
-<p class="p1"><span class="Apple-converted-space">      </span>jar: [</p>
-<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'j1', mood: 'happy', message: 'Your laugh genuinely makes conversations 10x better.' },</p>
-<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'j2', mood: 'grateful', message: 'Really appreciate how honest and patient we have been with each other.' },</p>
-<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'j3', mood: 'silly', message: 'Reminder: we still need to settle the debate on the best late-night snack.' },</p>
-<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'j4', mood: 'soft', message: 'Hope you have a really calm, cozy week ahead.' },</p>
-<p class="p1"><span class="Apple-converted-space">        </span>{ id: 'j5', mood: 'vent', message: 'Whenever something feels awkward or off, it is totally okay to drop a note here and talk about it slowly.' }</p>
-<p class="p1"><span class="Apple-converted-space">      </span>],</p>
-<p class="p1"><span class="Apple-converted-space">      </span>points: {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>p1Name: 'Player 1',</p>
-<p class="p1"><span class="Apple-converted-space">        </span>p1Score: 3,</p>
-<p class="p1"><span class="Apple-converted-space">        </span>p2Name: 'Player 2',</p>
-<p class="p1"><span class="Apple-converted-space">        </span>p2Score: 2,</p>
-<p class="p1"><span class="Apple-converted-space">        </span>dares: [</p>
-<p class="p1"><span class="Apple-converted-space">          </span>'Send a voice note singing a cartoon theme song',</p>
-<p class="p1"><span class="Apple-converted-space">          </span>'Use a goofy profile picture for 24 hours',</p>
-<p class="p1"><span class="Apple-converted-space">          </span>'Share an embarrassing middle school story'</p>
-<p class="p1"><span class="Apple-converted-space">        </span>],</p>
-<p class="p1"><span class="Apple-converted-space">        </span>rewards: [</p>
-<p class="p1"><span class="Apple-converted-space">          </span>'Picks the next movie or show to watch',</p>
-<p class="p1"><span class="Apple-converted-space">          </span>'Gets a free coffee or boba treat',</p>
-<p class="p1"><span class="Apple-converted-space">          </span>'Chooses the next hangout spot'</p>
-<p class="p1"><span class="Apple-converted-space">        </span>]</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>};</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>let state = loadData();</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// Load &amp; Save helpers</p>
-<p class="p1"><span class="Apple-converted-space">    </span>function loadData() {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>try {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>const raw = localStorage.getItem(STORAGE_KEY);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>if (!raw) return structuredClone(defaultData);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>return JSON.parse(raw);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>} catch (e) {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>return structuredClone(defaultData);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function saveData() {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>try {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>localStorage.setItem(STORAGE_KEY, JSON.stringify(state));</p>
-<p class="p1"><span class="Apple-converted-space">      </span>} catch (e) {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>showToast('Could not save to browser storage.');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">      </span>updateHomeStats();</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function resetAllData() {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>state = structuredClone(defaultData);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>saveData();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>renderAll();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>showToast('Scrapbook reset to starter samples!');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// UI Helpers</p>
-<p class="p1"><span class="Apple-converted-space">    </span>function showToast(msg) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const toast = document.getElementById('toast');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>toast.textContent = msg;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>toast.classList.remove('opacity-0', 'translate-y-4');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>setTimeout(() =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>toast.classList.add('opacity-0', 'translate-y-4');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}, 2400);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function toggleEl(id) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const el = document.getElementById(id);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>el.classList.toggle('hidden');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function openModal(html) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const overlay = document.getElementById('modal-overlay');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('modal-content').innerHTML = html;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>overlay.classList.remove('hidden');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>overlay.classList.add('flex');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function closeModal() {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const overlay = document.getElementById('modal-overlay');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>overlay.classList.add('hidden');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>overlay.classList.remove('flex');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function closeModalOnBackdrop(e) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (e.target.id === 'modal-overlay') closeModal();</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>let pendingConfirmAction = null;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>function openConfirmModal(message, onConfirm) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>pendingConfirmAction = onConfirm;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>openModal(`</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="text-center space-y-4 pt-2"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="text-3xl"&gt;🤔&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="font-bold text-charcoal"&gt;${escapeHtml(message)}&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex justify-center gap-3 pt-2"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onclick="closeModal()" class="px-5 py-2 rounded-full text-sm font-bold bg-cream hover:bg-peach/40"&gt;Cancel&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onclick="executeConfirm()" class="px-5 py-2 rounded-full text-sm font-bold bg-blush hover:bg-blush/80"&gt;Yes, do it&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>`);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function executeConfirm() {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (pendingConfirmAction) pendingConfirmAction();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>pendingConfirmAction = null;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>closeModal();</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function escapeHtml(str) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>return String(str)</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.replace(/&amp;/g, '&amp;amp;')</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.replace(/&lt;/g, '&amp;lt;')</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.replace(/&gt;/g, '&amp;gt;')</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.replace(/"/g, '&amp;quot;');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// Tab Navigation</p>
-<p class="p1"><span class="Apple-converted-space">    </span>function switchTab(tabId) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.querySelectorAll('.tab-panel').forEach(p =&gt; p.classList.remove('active'));</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById(`tab-${tabId}`).classList.add('active');</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.querySelectorAll('.tab-btn').forEach(btn =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>const active = btn.dataset.tab === tabId;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>btn.classList.toggle('bg-blush', active);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>btn.classList.toggle('text-charcoal', active);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>btn.classList.toggle('shadow-sm', active);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>btn.classList.toggle('bg-softwhite', !active);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>btn.classList.toggle('text-charcoal/75', !active);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>});</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.querySelectorAll('.tab-btn').forEach(btn =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>btn.addEventListener('click', () =&gt; switchTab(btn.dataset.tab));</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// ==========================================</p>
-<p class="p1"><span class="Apple-converted-space">    </span>// 1. HIGHLIGHT OF THE MONTH</p>
-<p class="p1"><span class="Apple-converted-space">    </span>// ==========================================</p>
-<p class="p1"><span class="Apple-converted-space">    </span>function renderHighlight() {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const h = state.highlight;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('highlight-month-badge').textContent = h.month;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('highlight-title').textContent = h.title;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('highlight-quote').textContent = h.quote;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('highlight-note').textContent = h.note;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>const wrap = document.getElementById('highlight-image-wrap');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (h.image) {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>wrap.innerHTML = `&lt;img src="${escapeHtml(h.image)}" alt="Highlight" class="w-full h-full object-cover rounded-xl" onerror="this.style.display='none'" /&gt;`;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>wrap.innerHTML = `</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="text-5xl mb-2"&gt;${escapeHtml(h.emoji || '✨')}&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="text-xs font-bold text-charcoal/65 uppercase tracking-wider"&gt;Photo Placeholder&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>`;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>const archiveEl = document.getElementById('highlight-archive-list');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>archiveEl.innerHTML = state.archive.map(item =&gt; `</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bg-cream rounded-2xl p-4 border border-peach/50 flex flex-col gap-1"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex items-center justify-between"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="text-xs font-bold text-charcoal/60 uppercase"&gt;${escapeHtml(item.month)}&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="text-lg"&gt;${escapeHtml(item.emoji || '✨')}&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;h4 class="font-bold text-charcoal text-sm"&gt;${escapeHtml(item.title)}&lt;/h4&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="text-xs italic text-charcoal/70"&gt;${escapeHtml(item.quote)}&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>`).join('');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function openEditHighlightModal() {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const h = state.highlight;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>openModal(`</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3 class="text-xl font-bold text-charcoal mb-4"&gt;✏️ Edit Highlight of the Month&lt;/h3&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;form onsubmit="saveHighlight(event)" class="space-y-3"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;label class="block text-xs font-bold text-charcoal/70 mb-1"&gt;Month Label&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;input id="eh-month" type="text" required value="${escapeHtml(h.month)}" class="w-full px-3 py-2 rounded-xl bg-cream border border-blush/60 text-sm" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;label class="block text-xs font-bold text-charcoal/70 mb-1"&gt;Title&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;input id="eh-title" type="text" required value="${escapeHtml(h.title)}" class="w-full px-3 py-2 rounded-xl bg-cream border border-blush/60 text-sm" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;label class="block text-xs font-bold text-charcoal/70 mb-1"&gt;Favorite Quote&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;input id="eh-quote" type="text" value="${escapeHtml(h.quote)}" class="w-full px-3 py-2 rounded-xl bg-cream border border-blush/60 text-sm" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;label class="block text-xs font-bold text-charcoal/70 mb-1"&gt;Short Note&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;textarea id="eh-note" rows="2" class="w-full px-3 py-2 rounded-xl bg-cream border border-blush/60 text-sm"&gt;${escapeHtml(h.note)}&lt;/textarea&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="grid grid-cols-2 gap-3"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;label class="block text-xs font-bold text-charcoal/70 mb-1"&gt;Emoji&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;input id="eh-emoji" type="text" value="${escapeHtml(h.emoji || '')}" class="w-full px-3 py-2 rounded-xl bg-cream border border-blush/60 text-sm" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;label class="block text-xs font-bold text-charcoal/70 mb-1"&gt;Image URL (opt.)&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;input id="eh-image" type="url" value="${escapeHtml(h.image || '')}" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-cream border border-blush/60 text-sm" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="flex items-center gap-2 text-xs font-bold text-charcoal/75 pt-1 cursor-pointer"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;input id="eh-archive-old" type="checkbox" class="rounded" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>Save previous highlight to Past Months Archive</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex justify-end gap-2 pt-2"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full text-sm font-bold text-charcoal/60"&gt;Cancel&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button type="submit" class="bg-sage hover:bg-sage/80 px-5 py-2 rounded-full text-sm font-bold"&gt;Save Highlight&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/form&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>`);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function saveHighlight(e) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>e.preventDefault();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (document.getElementById('eh-archive-old').checked) {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>state.archive.unshift({</p>
-<p class="p1"><span class="Apple-converted-space">          </span>month: state.highlight.month,</p>
-<p class="p1"><span class="Apple-converted-space">          </span>title: state.highlight.title,</p>
-<p class="p1"><span class="Apple-converted-space">          </span>quote: state.highlight.quote,</p>
-<p class="p1"><span class="Apple-converted-space">          </span>emoji: state.highlight.emoji || '✨'</p>
-<p class="p1"><span class="Apple-converted-space">        </span>});</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">      </span>state.highlight = {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>month: document.getElementById('eh-month').value.trim(),</p>
-<p class="p1"><span class="Apple-converted-space">        </span>title: document.getElementById('eh-title').value.trim(),</p>
-<p class="p1"><span class="Apple-converted-space">        </span>quote: document.getElementById('eh-quote').value.trim(),</p>
-<p class="p1"><span class="Apple-converted-space">        </span>note: document.getElementById('eh-note').value.trim(),</p>
-<p class="p1"><span class="Apple-converted-space">        </span>emoji: document.getElementById('eh-emoji').value.trim() || '✨',</p>
-<p class="p1"><span class="Apple-converted-space">        </span>image: document.getElementById('eh-image').value.trim()</p>
-<p class="p1"><span class="Apple-converted-space">      </span>};</p>
-<p class="p1"><span class="Apple-converted-space">      </span>saveData();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>renderHighlight();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>closeModal();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>showToast('Highlight updated! ✨');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function updateHomeStats() {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('stat-memories').textContent = state.memories.length;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('stat-letters').textContent = state.letters.length;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('stat-jar').textContent = state.jar.length;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>const { p1Name, p1Score, p2Name, p2Score } = state.points;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const leaderEl = document.getElementById('stat-leader');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (p1Score &gt; p2Score) leaderEl.textContent = p1Name;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>else if (p2Score &gt; p1Score) leaderEl.textContent = p2Name;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>else leaderEl.textContent = "It's a Tie!";</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// ==========================================</p>
-<p class="p1"><span class="Apple-converted-space">    </span>// 2. MEMORY TIMELINE &amp; CALENDAR</p>
-<p class="p1"><span class="Apple-converted-space">    </span>// ==========================================</p>
-<p class="p1"><span class="Apple-converted-space">    </span>function renderTimeline() {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const grid = document.getElementById('timeline-grid');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const sorted = [...state.memories].sort((a, b) =&gt; b.date.localeCompare(a.date));</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (!sorted.length) {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>grid.innerHTML = `&lt;p class="col-span-full text-center text-charcoal/60 py-8"&gt;No memories yet — add your first polaroid above!&lt;/p&gt;`;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>grid.innerHTML = sorted.map(mem =&gt; `</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;article class="polaroid bg-white p-4 pb-6 rounded-2xl shadow-polaroid border border-peach/30 transition duration-300 flex flex-col relative"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;button</p>
-<p class="p1"><span class="Apple-converted-space">            </span>onclick="deleteMemory('${mem.id}')"</p>
-<p class="p1"><span class="Apple-converted-space">            </span>class="absolute top-2 right-2 w-7 h-7 rounded-full bg-cream/90 hover:bg-blush/60 text-xs font-bold text-charcoal/60 flex items-center justify-center"</p>
-<p class="p1"><span class="Apple-converted-space">            </span>title="Remove memory"</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&gt;<span class="s1">✕</span>&lt;/button&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="aspect-square w-full rounded-xl bg-gradient-to-br from-cream via-peach/30 to-blush/30 flex items-center justify-center overflow-hidden mb-4"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>${mem.image</p>
-<p class="p1"><span class="Apple-converted-space">              </span>? `&lt;img src="${escapeHtml(mem.image)}" alt="${escapeHtml(mem.title)}" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='&lt;span class=text-5xl&gt;${escapeHtml(mem.emoji || '📸')}&lt;/span&gt;'" /&gt;`</p>
-<p class="p1"><span class="Apple-converted-space">              </span>: `&lt;span class="text-6xl"&gt;${escapeHtml(mem.emoji || '📸')}&lt;/span&gt;`</p>
-<p class="p1"><span class="Apple-converted-space">            </span>}</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="text-xs font-bold text-charcoal/55 uppercase tracking-wide"&gt;${escapeHtml(mem.date)}&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3 class="font-bold text-lg text-charcoal mt-0.5"&gt;${escapeHtml(mem.title)}&lt;/h3&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="text-sm text-charcoal/75 mt-1 leading-relaxed"&gt;${escapeHtml(mem.note)}&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/article&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>`).join('');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('add-memory-form').addEventListener('submit', e =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>e.preventDefault();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>state.memories.push({</p>
-<p class="p1"><span class="Apple-converted-space">        </span>id: 'm' + Date.now(),</p>
-<p class="p1"><span class="Apple-converted-space">        </span>title: document.getElementById('mem-title').value.trim(),</p>
-<p class="p1"><span class="Apple-converted-space">        </span>date: document.getElementById('mem-date').value,</p>
-<p class="p1"><span class="Apple-converted-space">        </span>emoji: document.getElementById('mem-emoji').value.trim() || '📸',</p>
-<p class="p1"><span class="Apple-converted-space">        </span>image: document.getElementById('mem-image').value.trim(),</p>
-<p class="p1"><span class="Apple-converted-space">        </span>note: document.getElementById('mem-note').value.trim()</p>
-<p class="p1"><span class="Apple-converted-space">      </span>});</p>
-<p class="p1"><span class="Apple-converted-space">      </span>e.target.reset();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>toggleEl('add-memory-form');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>saveData();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>renderTimeline();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>showToast('Memory pinned to timeline! 📸');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function deleteMemory(id) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>state.memories = state.memories.filter(m =&gt; m.id !== id);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>saveData();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>renderTimeline();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>showToast('Memory removed.');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// ==========================================</p>
-<p class="p1"><span class="Apple-converted-space">    </span>// 3. "OPEN WHEN..." LETTERS</p>
-<p class="p1"><span class="Apple-converted-space">    </span>// ==========================================</p>
-<p class="p1"><span class="Apple-converted-space">    </span>function renderLetters() {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const grid = document.getElementById('letters-grid');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const colors = ['bg-blush/35', 'bg-peach/40', 'bg-sage/40', 'bg-lavender/50', 'bg-butter/60'];</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>grid.innerHTML = state.letters.map((letItem, idx) =&gt; `</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div</p>
-<p class="p1"><span class="Apple-converted-space">          </span>onclick="openLetterModal('${letItem.id}')"</p>
-<p class="p1"><span class="Apple-converted-space">          </span>class="envelope-card cursor-pointer ${colors[idx % colors.length]} rounded-3xl p-6 border-2 border-white shadow-soft flex flex-col items-center text-center gap-3 relative"</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="w-16 h-16 rounded-full bg-white/90 shadow-sm flex items-center justify-center text-3xl"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>${escapeHtml(letItem.emoji || '💌')}</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3 class="font-bold text-charcoal text-base leading-snug"&gt;${escapeHtml(letItem.title)}&lt;/h3&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="text-xs font-bold uppercase tracking-wider text-charcoal/60 bg-white/60 px-3 py-1 rounded-full"&gt;Tap to open&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>`).join('');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function openLetterModal(id) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const letter = state.letters.find(l =&gt; l.id === id);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (!letter) return;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>openModal(`</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="space-y-4 pt-1"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex items-center gap-3"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="text-4xl"&gt;${escapeHtml(letter.emoji || '💌')}&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3 class="text-xl font-bold text-charcoal leading-tight"&gt;${escapeHtml(letter.title)}&lt;/h3&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bg-cream rounded-2xl p-5 border border-blush/40 text-charcoal/85 leading-relaxed whitespace-pre-wrap text-sm sm:text-base"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>${escapeHtml(letter.body)}</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex items-center justify-between pt-1"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onclick="deleteLetter('${letter.id}')" class="text-xs font-bold text-charcoal/45 hover:text-charcoal"&gt;Delete letter&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onclick="closeModal()" class="bg-blush hover:bg-blush/80 px-5 py-2 rounded-full text-sm font-bold"&gt;Close Envelope&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>`);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('add-letter-form').addEventListener('submit', e =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>e.preventDefault();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>state.letters.push({</p>
-<p class="p1"><span class="Apple-converted-space">        </span>id: 'l' + Date.now(),</p>
-<p class="p1"><span class="Apple-converted-space">        </span>title: document.getElementById('let-title').value.trim(),</p>
-<p class="p1"><span class="Apple-converted-space">        </span>emoji: document.getElementById('let-emoji').value.trim() || '💌',</p>
-<p class="p1"><span class="Apple-converted-space">        </span>body: document.getElementById('let-body').value.trim()</p>
-<p class="p1"><span class="Apple-converted-space">      </span>});</p>
-<p class="p1"><span class="Apple-converted-space">      </span>e.target.reset();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>toggleEl('add-letter-form');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>saveData();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>renderLetters();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>showToast('New letter sealed! 💌');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function deleteLetter(id) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>state.letters = state.letters.filter(l =&gt; l.id !== id);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>saveData();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>renderLetters();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>closeModal();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>showToast('Letter removed.');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// ==========================================</p>
-<p class="p1"><span class="Apple-converted-space">    </span>// 4. MINI DIARY / TIME CAPSULE</p>
-<p class="p1"><span class="Apple-converted-space">    </span>// ==========================================</p>
-<p class="p1"><span class="Apple-converted-space">    </span>function renderDiary() {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const list = document.getElementById('diary-list');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const today = new Date().toISOString().split('T')[0];</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const sorted = [...state.diary].sort((a, b) =&gt; b.date.localeCompare(a.date));</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (!sorted.length) {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>list.innerHTML = `&lt;p class="text-center text-charcoal/60 py-6"&gt;No diary entries yet.&lt;/p&gt;`;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>list.innerHTML = sorted.map(entry =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>const isLocked = entry.unlockDate &amp;&amp; entry.unlockDate &gt; today;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>return `</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bg-softwhite rounded-3xl p-5 shadow-soft border ${isLocked ? 'border-lavender bg-lavender/15' : 'border-sage/50'} flex flex-col gap-2"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex flex-wrap items-center justify-between gap-2"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="flex items-center gap-2"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="bg-peach/60 text-charcoal text-xs font-bold px-3 py-1 rounded-full"&gt;${escapeHtml(entry.author)}&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="text-xs font-semibold text-charcoal/60"&gt;${escapeHtml(entry.date)}&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="flex items-center gap-2"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>${isLocked</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>? `&lt;span class="text-xs font-bold bg-lavender px-3 py-1 rounded-full text-charcoal"&gt;🔒 Unlocks ${escapeHtml(entry.unlockDate)}&lt;/span&gt;`</p>
-<p class="p1"><span class="Apple-converted-space">                  </span>: `&lt;span class="text-xs font-bold bg-sage/60 px-3 py-1 rounded-full text-charcoal"&gt;🔓 Unlocked&lt;/span&gt;`</p>
-<p class="p1"><span class="Apple-converted-space">                </span>}</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="deleteDiary('${entry.id}')" class="text-xs font-bold text-charcoal/40 hover:text-charcoal px-1" title="Delete"&gt;<span class="s1">✕</span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>${isLocked</p>
-<p class="p1"><span class="Apple-converted-space">              </span>? `&lt;p class="text-sm italic text-charcoal/60 pt-1"&gt;This time capsule entry is sealed until ${escapeHtml(entry.unlockDate)}! Come back then to read it.&lt;/p&gt;`</p>
-<p class="p1"><span class="Apple-converted-space">              </span>: `&lt;p class="text-sm sm:text-base text-charcoal/85 leading-relaxed pt-1 whitespace-pre-wrap"&gt;${escapeHtml(entry.note)}&lt;/p&gt;`</p>
-<p class="p1"><span class="Apple-converted-space">            </span>}</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>`;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}).join('');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('add-diary-form').addEventListener('submit', e =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>e.preventDefault();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>state.diary.push({</p>
-<p class="p1"><span class="Apple-converted-space">        </span>id: 'd' + Date.now(),</p>
-<p class="p1"><span class="Apple-converted-space">        </span>author: document.getElementById('diary-author').value.trim(),</p>
-<p class="p1"><span class="Apple-converted-space">        </span>date: document.getElementById('diary-date').value,</p>
-<p class="p1"><span class="Apple-converted-space">        </span>unlockDate: document.getElementById('diary-unlock').value,</p>
-<p class="p1"><span class="Apple-converted-space">        </span>note: document.getElementById('diary-note').value.trim()</p>
-<p class="p1"><span class="Apple-converted-space">      </span>});</p>
-<p class="p1"><span class="Apple-converted-space">      </span>e.target.reset();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('diary-date').value = new Date().toISOString().split('T')[0];</p>
-<p class="p1"><span class="Apple-converted-space">      </span>saveData();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>renderDiary();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>showToast('Diary entry saved! 📔');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function deleteDiary(id) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>state.diary = state.diary.filter(d =&gt; d.id !== id);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>saveData();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>renderDiary();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>showToast('Entry removed.');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// ==========================================</p>
-<p class="p1"><span class="Apple-converted-space">    </span>// 5. FEELINGS JAR</p>
-<p class="p1"><span class="Apple-converted-space">    </span>// ==========================================</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const moodMeta = {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>happy: { label: 'Happy', emoji: '😊', bg: 'bg-butter' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>grateful: { label: 'Grateful', emoji: '🌿', bg: 'bg-sage' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>soft: { label: 'Soft / Sweet', emoji: '💗', bg: 'bg-blush' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>vent: { label: 'On My Mind', emoji: '☁️', bg: 'bg-lavender' },</p>
-<p class="p1"><span class="Apple-converted-space">      </span>silly: { label: 'Silly', emoji: '🤪', bg: 'bg-peach' }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>};</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function renderJar() {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const container = document.getElementById('jar-visual-notes');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('jar-count-label').textContent = `${state.jar.length} folded note${state.jar.length === 1 ? '' : 's'} inside the jar`;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>container.innerHTML = state.jar.map((n, i) =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>const meta = moodMeta[n.mood] || moodMeta.happy;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>const rot = ((i % 5) - 2) * 8;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>const delay = (i % 4) * 0.4;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>return `</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;button</p>
-<p class="p1"><span class="Apple-converted-space">            </span>onclick="openJarNoteModal('${n.id}')"</p>
-<p class="p1"><span class="Apple-converted-space">            </span>style="--rot: ${rot}deg; animation-delay: ${delay}s;"</p>
-<p class="p1"><span class="Apple-converted-space">            </span>title="${meta.label} note"</p>
-<p class="p1"><span class="Apple-converted-space">            </span>class="jar-note w-12 h-8 ${meta.bg} rounded-lg shadow-sm border border-white/80 flex items-center justify-center text-sm hover:scale-110 transition"</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>${meta.emoji}</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>`;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}).join('');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function pullRandomJarNote() {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (!state.jar.length) {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>showToast('The jar is empty! Drop a note inside first.');</p>
-<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const note = state.jar[Math.floor(Math.random() * state.jar.length)];</p>
-<p class="p1"><span class="Apple-converted-space">      </span>openJarNoteModal(note.id);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function openJarNoteModal(id) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const note = state.jar.find(n =&gt; n.id === id);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (!note) return;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const meta = moodMeta[note.mood] || moodMeta.happy;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>openModal(`</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="text-center space-y-4 pt-2"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="inline-flex items-center gap-2 ${meta.bg} px-4 py-1.5 rounded-full text-xs font-bold text-charcoal"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;span&gt;${meta.emoji}&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;span&gt;${meta.label} Note&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="bg-cream rounded-2xl p-5 border border-peach/40 text-charcoal text-base leading-relaxed"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>"${escapeHtml(note.message)}"</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex items-center justify-between pt-2"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onclick="deleteJarNote('${note.id}')" class="text-xs font-bold text-charcoal/45 hover:text-charcoal"&gt;Remove note&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onclick="closeModal()" class="bg-charcoal text-cream px-5 py-2 rounded-full text-sm font-bold"&gt;Put Back in Jar&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>`);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('add-jar-form').addEventListener('submit', e =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>e.preventDefault();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const mood = document.querySelector('input[name="jar-mood"]:checked').value;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>state.jar.push({</p>
-<p class="p1"><span class="Apple-converted-space">        </span>id: 'j' + Date.now(),</p>
-<p class="p1"><span class="Apple-converted-space">        </span>mood,</p>
-<p class="p1"><span class="Apple-converted-space">        </span>message: document.getElementById('jar-message').value.trim()</p>
-<p class="p1"><span class="Apple-converted-space">      </span>});</p>
-<p class="p1"><span class="Apple-converted-space">      </span>e.target.reset();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>saveData();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>renderJar();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>showToast('Note folded &amp; dropped into the jar! 🫙');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function deleteJarNote(id) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>state.jar = state.jar.filter(n =&gt; n.id !== id);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>saveData();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>renderJar();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>closeModal();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>showToast('Note removed from jar.');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// ==========================================</p>
-<p class="p1"><span class="Apple-converted-space">    </span>// 6. POINTS, DARES &amp; REWARDS</p>
-<p class="p1"><span class="Apple-converted-space">    </span>// ==========================================</p>
-<p class="p1"><span class="Apple-converted-space">    </span>function renderPoints() {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const p = state.points;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('p1-name').value = p.p1Name;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('p2-name').value = p.p2Name;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('p1-score').textContent = p.p1Score;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('p2-score').textContent = p.p2Score;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>const banner = document.getElementById('winner-banner');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (p.p1Score &gt; p.p2Score) {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>banner.innerHTML = `&lt;p class="font-display font-bold text-lg text-charcoal"&gt;🎉 ${escapeHtml(p.p1Name)} is currently in the lead by ${p.p1Score - p.p2Score} point${p.p1Score - p.p2Score === 1 ? '' : 's'}!&lt;/p&gt;&lt;p class="text-xs text-charcoal/70 mt-0.5"&gt;${escapeHtml(p.p2Name)}, time to catch up or prepare for a silly dare!&lt;/p&gt;`;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>} else if (p.p2Score &gt; p.p1Score) {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>banner.innerHTML = `&lt;p class="font-display font-bold text-lg text-charcoal"&gt;🎉 ${escapeHtml(p.p2Name)} is currently in the lead by ${p.p2Score - p.p1Score} point${p.p2Score - p.p1Score === 1 ? '' : 's'}!&lt;/p&gt;&lt;p class="text-xs text-charcoal/70 mt-0.5"&gt;${escapeHtml(p.p1Name)}, time to catch up or prepare for a silly dare!&lt;/p&gt;`;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>banner.innerHTML = `&lt;p class="font-display font-bold text-lg text-charcoal"&gt;🤝 It's currently a tie at ${p.p1Score}–${p.p2Score}!&lt;/p&gt;&lt;p class="text-xs text-charcoal/70 mt-0.5"&gt;Next mini-challenge breaks the tie.&lt;/p&gt;`;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>renderSimpleList('dares-list', 'dares', p.dares, 'bg-peach/30');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>renderSimpleList('rewards-list', 'rewards', p.rewards, 'bg-sage/30');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function renderSimpleList(elId, key, items, bgClass) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById(elId).innerHTML = items.map((item, idx) =&gt; `</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;li class="flex items-center justify-between gap-2 ${bgClass} px-3.5 py-2.5 rounded-xl text-sm text-charcoal"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;span&gt;${escapeHtml(item)}&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;button onclick="removeListItem('${key}', ${idx})" class="text-charcoal/45 hover:text-charcoal font-bold text-xs"&gt;<span class="s1">✕</span>&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>`).join('');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function updateScore(player, delta) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (player === 1) state.points.p1Score = Math.max(0, state.points.p1Score + delta);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>else state.points.p2Score = Math.max(0, state.points.p2Score + delta);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>saveData();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>renderPoints();</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function resetScores() {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>state.points.p1Score = 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>state.points.p2Score = 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>saveData();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>renderPoints();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>showToast('Scores reset for the new month!');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function addListItem(e, key, inputId) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>e.preventDefault();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const input = document.getElementById(inputId);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const val = input.value.trim();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (!val) return;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>state.points[key].push(val);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>input.value = '';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>saveData();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>renderPoints();</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function removeListItem(key, idx) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>state.points[key].splice(idx, 1);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>saveData();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>renderPoints();</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('p1-name').addEventListener('change', e =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>state.points.p1Name = e.target.value.trim() || 'Player 1';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>saveData();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>renderPoints();</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('p2-name').addEventListener('change', e =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>state.points.p2Name = e.target.value.trim() || 'Player 2';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>saveData();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>renderPoints();</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// Initial Render</p>
-<p class="p1"><span class="Apple-converted-space">    </span>function renderAll() {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>renderHighlight();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>renderTimeline();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>renderLetters();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>renderDiary();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>renderJar();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>renderPoints();</p>
-<p class="p1"><span class="Apple-converted-space">      </span>updateHomeStats();</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.addEventListener('DOMContentLoaded', () =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const today = new Date().toISOString().split('T')[0];</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('mem-date').value = today;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('diary-date').value = today;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>renderAll();</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
-<p class="p1">&lt;/body&gt;</p>
-<p class="p1">&lt;/html&gt;</p>
+
+<body class="min-h-screen flex flex-col">
+
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:bg-softwhite focus:px-4 focus:py-2 focus:rounded-xl">Skip to main content</a>
+
+
+
+  <!-- Top Header & Navigation -->
+
+  <header class="sticky top-0 z-30 bg-cream/90 backdrop-blur-md border-b border-blush/40 shadow-sm">
+
+    <div class="max-w-5xl mx-auto px-4 pt-4 pb-3">
+
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+
+        <div class="flex items-center gap-3">
+
+          <div class="beagle-mark w-10 h-10 rounded-2xl flex items-center justify-center text-xl" aria-label="Curious beagle scrapbook mark" role="img">
+
+            🐶
+
+          </div>
+
+          <div>
+
+            <h1 class="text-xl sm:text-2xl font-bold text-charcoal leading-tight">Our Cozy Scrapbook</h1>
+
+            <p class="text-xs sm:text-sm text-charcoal/65">A little corner for memories, notes & good vibes</p>
+
+          </div>
+
+        </div>
+
+        <button
+
+          onclick="openConfirmModal('Reset all scrapbook data back to the starter samples?', resetAllData)"
+
+          class="self-start sm:self-auto text-xs font-semibold text-charcoal/60 hover:text-charcoal bg-softwhite border border-blush/50 px-3 py-1.5 rounded-full transition"
+
+          title="Reset to starter data"
+
+        >
+
+          ↺ Reset Demo Data
+
+        </button>
+
+      </div>
+
+
+
+
+      <!-- Smooth Tab Navigation -->
+
+      <nav class="flex gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Scrapbook sections">
+
+        <button id="tab-btn-home" data-tab="home" role="tab" aria-selected="true" aria-controls="tab-home" class="tab-btn whitespace-nowrap px-4 py-2 rounded-full text-sm font-bold transition bg-blush text-charcoal shadow-sm">
+
+          ✨ Home & Highlight
+
+        </button>
+
+        <button id="tab-btn-timeline" data-tab="timeline" role="tab" aria-selected="false" aria-controls="tab-timeline" class="tab-btn whitespace-nowrap px-4 py-2 rounded-full text-sm font-bold transition bg-softwhite text-charcoal/75 hover:bg-peach/40">
+
+          📅 Timeline
+
+        </button>
+
+        <button id="tab-btn-letters" data-tab="letters" role="tab" aria-selected="false" aria-controls="tab-letters" class="tab-btn whitespace-nowrap px-4 py-2 rounded-full text-sm font-bold transition bg-softwhite text-charcoal/75 hover:bg-peach/40">
+
+          💌 Open When...
+
+        </button>
+
+        <button id="tab-btn-diary" data-tab="diary" role="tab" aria-selected="false" aria-controls="tab-diary" class="tab-btn whitespace-nowrap px-4 py-2 rounded-full text-sm font-bold transition bg-softwhite text-charcoal/75 hover:bg-peach/40">
+
+          📔 Time Capsule
+
+        </button>
+
+        <button id="tab-btn-jar" data-tab="jar" role="tab" aria-selected="false" aria-controls="tab-jar" class="tab-btn whitespace-nowrap px-4 py-2 rounded-full text-sm font-bold transition bg-softwhite text-charcoal/75 hover:bg-peach/40">
+
+          🫙 Feelings Jar
+
+        </button>
+
+        <button id="tab-btn-points" data-tab="points" role="tab" aria-selected="false" aria-controls="tab-points" class="tab-btn whitespace-nowrap px-4 py-2 rounded-full text-sm font-bold transition bg-softwhite text-charcoal/75 hover:bg-peach/40">
+
+          🏆 Points & Dares
+
+        </button>
+
+      </nav>
+
+    </div>
+
+  </header>
+
+
+
+
+  <!-- Main Content Container -->
+
+  <main id="main-content" class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+
+
+
+    <!-- ==========================================
+
+         1. HOME & HIGHLIGHT OF THE MONTH
+
+         ========================================== -->
+
+    <section id="tab-home" role="tabpanel" aria-labelledby="tab-btn-home" class="tab-panel active space-y-6">
+
+      <!-- Featured Highlight Card -->
+
+      <div class="bg-softwhite rounded-3xl p-6 sm:p-8 shadow-card border border-blush/50 relative overflow-hidden">
+
+        <div class="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-peach/30 blur-2xl pointer-events-none"></div>
+
+        <div class="absolute -bottom-10 -left-10 w-40 h-40 rounded-full bg-sage/30 blur-2xl pointer-events-none"></div>
+
+
+
+
+        <div class="relative flex flex-col md:flex-row gap-6 items-center">
+
+          <!-- Spotlight Visual / Photo Placeholder -->
+
+          <div class="w-full md:w-64 shrink-0">
+
+            <div id="highlight-image-wrap" class="aspect-square rounded-2xl bg-gradient-to-br from-blush/40 via-peach/40 to-sage/40 border-4 border-white shadow-polaroid flex flex-col items-center justify-center p-4 text-center overflow-hidden">
+
+              <!-- Populated by JS -->
+
+            </div>
+
+          </div>
+
+
+
+
+          <!-- Spotlight Content -->
+
+          <div class="flex-1 text-center md:text-left space-y-3">
+
+            <div class="inline-flex items-center gap-2 bg-peach/50 text-charcoal px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+
+              <span>🌟 Highlight of the Month</span>
+
+              <span id="highlight-month-badge">December 2026</span>
+
+            </div>
+
+            <h2 id="highlight-title" class="text-2xl sm:text-3xl font-bold text-charcoal"></h2>
+
+            <p id="highlight-quote" class="text-charcoal/80 italic text-base sm:text-lg leading-relaxed"></p>
+
+            <p id="highlight-note" class="text-sm text-charcoal/70"></p>
+
+
+
+
+            <div class="pt-3 flex flex-wrap justify-center md:justify-start gap-3">
+
+              <button
+
+                onclick="openEditHighlightModal()"
+
+                class="bg-charcoal text-cream hover:bg-charcoal/90 px-5 py-2.5 rounded-full text-sm font-bold transition shadow-sm"
+
+              >
+
+                ✏️ Edit Highlight
+
+              </button>
+
+              <button
+
+                onclick="switchTab('timeline')"
+
+                class="bg-sage/70 hover:bg-sage text-charcoal px-5 py-2.5 rounded-full text-sm font-bold transition"
+
+              >
+
+                View Timeline →
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+
+      <!-- Quick Overview Stats -->
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+
+        <button onclick="switchTab('timeline')" class="bg-softwhite rounded-2xl p-4 shadow-soft border border-peach/50 text-left hover:-translate-y-0.5 transition">
+
+          <div class="text-2xl mb-1">📸</div>
+
+          <div id="stat-memories" class="text-2xl font-bold text-charcoal">0</div>
+
+          <div class="text-xs font-semibold text-charcoal/65">Saved Memories</div>
+
+        </button>
+
+        <button onclick="switchTab('letters')" class="bg-softwhite rounded-2xl p-4 shadow-soft border border-blush/50 text-left hover:-translate-y-0.5 transition">
+
+          <div class="text-2xl mb-1">💌</div>
+
+          <div id="stat-letters" class="text-2xl font-bold text-charcoal">0</div>
+
+          <div class="text-xs font-semibold text-charcoal/65">Open When Letters</div>
+
+        </button>
+
+        <button onclick="switchTab('jar')" class="bg-softwhite rounded-2xl p-4 shadow-soft border border-sage/60 text-left hover:-translate-y-0.5 transition">
+
+          <div class="text-2xl mb-1">🫙</div>
+
+          <div id="stat-jar" class="text-2xl font-bold text-charcoal">0</div>
+
+          <div class="text-xs font-semibold text-charcoal/65">Notes in Jar</div>
+
+        </button>
+
+        <button onclick="switchTab('points')" class="bg-softwhite rounded-2xl p-4 shadow-soft border border-lavender text-left hover:-translate-y-0.5 transition">
+
+          <div class="text-2xl mb-1">🏆</div>
+
+          <div id="stat-leader" class="text-lg font-bold text-charcoal truncate">Tie!</div>
+
+          <div class="text-xs font-semibold text-charcoal/65">Current Leader</div>
+
+        </button>
+
+      </div>
+
+
+
+
+      <!-- Archive Preview of Past Months -->
+
+      <div class="bg-softwhite rounded-3xl p-6 shadow-soft border border-peach/40">
+
+        <div class="flex items-center justify-between mb-4">
+
+          <h3 class="text-lg font-bold text-charcoal">🗂️ Past Months Archive</h3>
+
+          <span class="text-xs font-semibold text-charcoal/55">Previous highlights saved automatically</span>
+
+        </div>
+
+        <div id="highlight-archive-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+
+          <!-- Populated by JS -->
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+
+    <!-- ==========================================
+
+         2. MEMORY TIMELINE & CALENDAR
+
+         ========================================== -->
+
+    <section id="tab-timeline" role="tabpanel" aria-labelledby="tab-btn-timeline" class="tab-panel space-y-6" hidden>
+
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+
+        <div>
+
+          <h2 class="text-2xl font-bold text-charcoal">📅 Memory Timeline & Calendar</h2>
+
+          <p class="text-sm text-charcoal/70">Polaroid placeholders for future photos and favorite moments.</p>
+
+        </div>
+
+        <button
+
+          onclick="toggleEl('add-memory-form')"
+
+          class="bg-peach hover:bg-peach/80 text-charcoal font-bold px-5 py-2.5 rounded-full text-sm shadow-sm transition self-start sm:self-auto"
+
+        >
+
+          + Add a Memory
+
+        </button>
+
+      </div>
+
+
+
+
+      <!-- Add Memory Form -->
+
+      <form id="add-memory-form" class="hidden bg-softwhite rounded-3xl p-6 shadow-soft border border-peach/60 space-y-4">
+
+        <h3 class="font-bold text-lg text-charcoal">Log a New Memory</h3>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+          <div>
+
+            <label class="block text-xs font-bold text-charcoal/70 mb-1">Title *</label>
+
+            <input id="mem-title" type="text" required placeholder="e.g., First coffee hangout" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-peach/60 focus:outline-none focus:ring-2 focus:ring-blush" />
+
+          </div>
+
+          <div>
+
+            <label class="block text-xs font-bold text-charcoal/70 mb-1">Date *</label>
+
+            <input id="mem-date" type="date" required class="w-full px-4 py-2.5 rounded-xl bg-cream border border-peach/60 focus:outline-none focus:ring-2 focus:ring-blush" />
+
+          </div>
+
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+          <div>
+
+            <label class="block text-xs font-bold text-charcoal/70 mb-1">Emoji / Icon (if no photo yet)</label>
+
+            <input id="mem-emoji" type="text" maxlength="4" placeholder="☕" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-peach/60 focus:outline-none focus:ring-2 focus:ring-blush" />
+
+          </div>
+
+          <div>
+
+            <label class="block text-xs font-bold text-charcoal/70 mb-1">Image URL (optional)</label>
+
+            <input id="mem-image" type="url" placeholder="https://..." class="w-full px-4 py-2.5 rounded-xl bg-cream border border-peach/60 focus:outline-none focus:ring-2 focus:ring-blush" />
+
+          </div>
+
+        </div>
+
+        <div>
+
+          <label class="block text-xs font-bold text-charcoal/70 mb-1">Note / Caption *</label>
+
+          <textarea id="mem-note" rows="2" required placeholder="What made this day memorable?" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-peach/60 focus:outline-none focus:ring-2 focus:ring-blush"></textarea>
+
+        </div>
+
+        <div class="flex gap-3 justify-end">
+
+          <button type="button" onclick="toggleEl('add-memory-form')" class="px-4 py-2 rounded-full text-sm font-bold text-charcoal/60 hover:bg-cream">Cancel</button>
+
+          <button type="submit" class="bg-sage hover:bg-sage/80 text-charcoal font-bold px-6 py-2 rounded-full text-sm shadow-sm">Save Memory</button>
+
+        </div>
+
+      </form>
+
+
+
+
+      <!-- Polaroid Grid -->
+
+      <div id="timeline-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 pt-2">
+
+        <!-- Populated by JS -->
+
+      </div>
+
+    </section>
+
+
+
+
+    <!-- ==========================================
+
+         3. "OPEN WHEN..." LETTERS
+
+         ========================================== -->
+
+    <section id="tab-letters" role="tabpanel" aria-labelledby="tab-btn-letters" class="tab-panel space-y-6" hidden>
+
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+
+        <div>
+
+          <h2 class="text-2xl font-bold text-charcoal">💌 "Open When..." Letters</h2>
+
+          <p class="text-sm text-charcoal/70">Tap any envelope below to open a lighthearted note whenever you need one.</p>
+
+        </div>
+
+        <button
+
+          onclick="toggleEl('add-letter-form')"
+
+          class="bg-blush hover:bg-blush/80 text-charcoal font-bold px-5 py-2.5 rounded-full text-sm shadow-sm transition self-start sm:self-auto"
+
+        >
+
+          + Add Custom Letter
+
+        </button>
+
+      </div>
+
+
+
+
+      <!-- Add Letter Form -->
+
+      <form id="add-letter-form" class="hidden bg-softwhite rounded-3xl p-6 shadow-soft border border-blush/60 space-y-4">
+
+        <h3 class="font-bold text-lg text-charcoal">Write a New "Open When..." Letter</h3>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+
+          <div class="sm:col-span-2">
+
+            <label class="block text-xs font-bold text-charcoal/70 mb-1">Envelope Title *</label>
+
+            <input id="let-title" type="text" required placeholder="e.g., Open when you ace a test" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush/60 focus:outline-none focus:ring-2 focus:ring-blush" />
+
+          </div>
+
+          <div>
+
+            <label class="block text-xs font-bold text-charcoal/70 mb-1">Emoji</label>
+
+            <input id="let-emoji" type="text" maxlength="4" placeholder="🎉" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush/60 focus:outline-none focus:ring-2 focus:ring-blush" />
+
+          </div>
+
+        </div>
+
+        <div>
+
+          <label class="block text-xs font-bold text-charcoal/70 mb-1">Letter Message *</label>
+
+          <textarea id="let-body" rows="3" required placeholder="Write something warm, funny, or encouraging..." class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush/60 focus:outline-none focus:ring-2 focus:ring-blush"></textarea>
+
+        </div>
+
+        <div class="flex gap-3 justify-end">
+
+          <button type="button" onclick="toggleEl('add-letter-form')" class="px-4 py-2 rounded-full text-sm font-bold text-charcoal/60 hover:bg-cream">Cancel</button>
+
+          <button type="submit" class="bg-blush hover:bg-blush/80 text-charcoal font-bold px-6 py-2 rounded-full text-sm shadow-sm">Seal Envelope</button>
+
+        </div>
+
+      </form>
+
+
+
+
+      <!-- Envelope Grid -->
+
+      <div id="letters-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+        <!-- Populated by JS -->
+
+      </div>
+
+    </section>
+
+
+
+
+    <!-- ==========================================
+
+         4. MINI DIARY / TIME CAPSULE
+
+         ========================================== -->
+
+    <section id="tab-diary" role="tabpanel" aria-labelledby="tab-btn-diary" class="tab-panel space-y-6" hidden>
+
+      <div>
+
+        <h2 class="text-2xl font-bold text-charcoal">📔 Mini Diary & Time Capsule</h2>
+
+        <p class="text-sm text-charcoal/70">Jot down short notes about your day. Set an optional unlock date to keep future entries sealed until then!</p>
+
+      </div>
+
+
+
+
+      <!-- New Entry Form -->
+
+      <form id="add-diary-form" class="bg-softwhite rounded-3xl p-6 shadow-soft border border-sage/60 space-y-4">
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+
+          <div>
+
+            <label class="block text-xs font-bold text-charcoal/70 mb-1">Your Name *</label>
+
+            <input id="diary-author" type="text" required placeholder="e.g., Sam" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-sage/60 focus:outline-none focus:ring-2 focus:ring-sage" />
+
+          </div>
+
+          <div>
+
+            <label class="block text-xs font-bold text-charcoal/70 mb-1">Entry Date *</label>
+
+            <input id="diary-date" type="date" required class="w-full px-4 py-2.5 rounded-xl bg-cream border border-sage/60 focus:outline-none focus:ring-2 focus:ring-sage" />
+
+          </div>
+
+          <div>
+
+            <label class="block text-xs font-bold text-charcoal/70 mb-1">Unlock Date (optional)</label>
+
+            <input id="diary-unlock" type="date" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-sage/60 focus:outline-none focus:ring-2 focus:ring-sage" />
+
+          </div>
+
+        </div>
+
+        <div>
+
+          <label class="block text-xs font-bold text-charcoal/70 mb-1">Diary Note *</label>
+
+          <textarea id="diary-note" rows="3" required placeholder="What happened today? What do you want to remember next month?" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-sage/60 focus:outline-none focus:ring-2 focus:ring-sage"></textarea>
+
+        </div>
+
+        <div class="flex justify-end">
+
+          <button type="submit" class="bg-sage hover:bg-sage/80 text-charcoal font-bold px-6 py-2.5 rounded-full text-sm shadow-sm transition">
+
+            Lock / Save Entry
+
+          </button>
+
+        </div>
+
+      </form>
+
+
+
+
+      <!-- Diary Entries List -->
+
+      <div id="diary-list" class="space-y-4">
+
+        <!-- Populated by JS -->
+
+      </div>
+
+    </section>
+
+
+
+
+    <!-- ==========================================
+
+         5. FEELINGS JAR
+
+         ========================================== -->
+
+    <section id="tab-jar" role="tabpanel" aria-labelledby="tab-btn-jar" class="tab-panel space-y-6" hidden>
+
+      <div>
+
+        <h2 class="text-2xl font-bold text-charcoal">🫙 The Feelings Jar</h2>
+
+        <p class="text-sm text-charcoal/70">Drop a folded note inside anytime something is on your mind—grateful, silly, stressed, or just wanting to talk.</p>
+
+      </div>
+
+
+
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+
+        <!-- Visual Interactive Jar -->
+
+        <div class="bg-softwhite rounded-3xl p-6 shadow-card border border-blush/40 flex flex-col items-center">
+
+          <!-- Jar Lid -->
+
+          <div class="w-36 h-6 rounded-t-xl bg-peach border-2 border-charcoal/15 shadow-sm z-10"></div>
+
+          <div class="w-40 h-3 rounded-full bg-charcoal/10 -mt-1 z-10"></div>
+
+
+
+
+          <!-- Jar Body -->
+
+          <div class="relative w-full max-w-xs h-72 bg-gradient-to-b from-white/90 via-cream/60 to-sage/20 border-4 border-white rounded-b-[3rem] rounded-t-2xl shadow-inner overflow-hidden flex flex-wrap-reverse content-start justify-center gap-2 p-5 -mt-1">
+
+            <div class="absolute top-3 left-4 w-3 h-28 bg-white/60 rounded-full blur-[1px] pointer-events-none"></div>
+
+            <div id="jar-visual-notes" class="flex flex-wrap-reverse justify-center gap-2 w-full z-10">
+
+              <!-- Colored folded paper notes rendered by JS -->
+
+            </div>
+
+          </div>
+
+
+
+
+          <div class="mt-6 flex flex-wrap justify-center gap-3">
+
+            <button
+
+              onclick="pullRandomJarNote()"
+
+              class="bg-blush hover:bg-blush/80 text-charcoal font-bold px-6 py-2.5 rounded-full text-sm shadow-sm transition"
+
+            >
+
+              ✨ Pull a Note
+
+            </button>
+
+          </div>
+
+          <p id="jar-count-label" class="mt-3 text-xs font-semibold text-charcoal/60"></p>
+
+        </div>
+
+
+
+
+        <!-- Drop a Note Form -->
+
+        <form id="add-jar-form" class="bg-softwhite rounded-3xl p-6 shadow-soft border border-sage/50 space-y-4">
+
+          <h3 class="text-lg font-bold text-charcoal">Drop a Folded Note Inside</h3>
+
+          <div>
+
+            <label class="block text-xs font-bold text-charcoal/70 mb-2">Pick a Mood / Paper Color</label>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+
+              <label class="cursor-pointer">
+
+                <input type="radio" name="jar-mood" value="happy" checked class="peer hidden" />
+
+                <div class="peer-checked:ring-2 peer-checked:ring-charcoal bg-butter/80 px-3 py-2 rounded-xl text-xs font-bold text-center">😊 Happy</div>
+
+              </label>
+
+              <label class="cursor-pointer">
+
+                <input type="radio" name="jar-mood" value="grateful" class="peer hidden" />
+
+                <div class="peer-checked:ring-2 peer-checked:ring-charcoal bg-sage/80 px-3 py-2 rounded-xl text-xs font-bold text-center">🌿 Grateful</div>
+
+              </label>
+
+              <label class="cursor-pointer">
+
+                <input type="radio" name="jar-mood" value="soft" class="peer hidden" />
+
+                <div class="peer-checked:ring-2 peer-checked:ring-charcoal bg-blush/80 px-3 py-2 rounded-xl text-xs font-bold text-center">💗 Soft / Sweet</div>
+
+              </label>
+
+              <label class="cursor-pointer">
+
+                <input type="radio" name="jar-mood" value="vent" class="peer hidden" />
+
+                <div class="peer-checked:ring-2 peer-checked:ring-charcoal bg-lavender/90 px-3 py-2 rounded-xl text-xs font-bold text-center">☁️ On My Mind</div>
+
+              </label>
+
+              <label class="cursor-pointer">
+
+                <input type="radio" name="jar-mood" value="silly" class="peer hidden" />
+
+                <div class="peer-checked:ring-2 peer-checked:ring-charcoal bg-peach/90 px-3 py-2 rounded-xl text-xs font-bold text-center">🤪 Silly</div>
+
+              </label>
+
+            </div>
+
+          </div>
+
+          <div>
+
+            <label class="block text-xs font-bold text-charcoal/70 mb-1">Your Message *</label>
+
+            <textarea id="jar-message" rows="4" required placeholder="Write whatever you'd like to drop into the jar..." class="w-full px-4 py-2.5 rounded-xl bg-cream border border-sage/60 focus:outline-none focus:ring-2 focus:ring-blush"></textarea>
+
+          </div>
+
+          <button type="submit" class="w-full bg-charcoal text-cream hover:bg-charcoal/90 font-bold py-2.5 rounded-full text-sm shadow-sm transition">
+
+            Fold & Drop into Jar
+
+          </button>
+
+        </form>
+
+      </div>
+
+    </section>
+
+
+
+
+    <!-- ==========================================
+
+         6. POINTS, DARES & REWARDS TRACKER
+
+         ========================================== -->
+
+    <section id="tab-points" role="tabpanel" aria-labelledby="tab-btn-points" class="tab-panel space-y-6" hidden>
+
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+
+        <div>
+
+          <h2 class="text-2xl font-bold text-charcoal">🏆 Points, Dares & Rewards</h2>
+
+          <p class="text-sm text-charcoal/70">A friendly monthly scoreboard for mini challenges, quizzes, and fun tie-breakers.</p>
+
+        </div>
+
+        <button
+
+          onclick="openConfirmModal('Reset both scores back to 0 for the new month?', resetScores)"
+
+          class="bg-softwhite border border-blush/70 hover:bg-blush/30 text-charcoal font-bold px-4 py-2 rounded-full text-xs transition self-start sm:self-auto"
+
+        >
+
+          ↺ Reset Month Scores
+
+        </button>
+
+      </div>
+
+
+
+
+      <!-- Winner / Tie-Breaker Banner -->
+
+      <div id="winner-banner" class="bg-gradient-to-r from-peach/70 via-blush/60 to-sage/60 rounded-3xl p-5 text-center shadow-soft border border-white">
+
+        <!-- Populated by JS -->
+
+      </div>
+
+
+
+
+      <!-- Scoreboard Cards -->
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+
+        <!-- Player 1 -->
+
+        <div class="bg-softwhite rounded-3xl p-6 shadow-card border border-blush/50 flex flex-col items-center gap-4">
+
+          <input
+
+            id="p1-name"
+
+            type="text"
+
+            aria-label="Player 1 name"
+
+            class="text-center font-display font-bold text-xl text-charcoal bg-transparent border-b-2 border-transparent focus:border-blush focus:outline-none px-2 py-1 rounded"
+
+          />
+
+          <div id="p1-score" class="text-6xl font-display font-bold text-charcoal">0</div>
+
+          <div class="flex items-center gap-3">
+
+            <button onclick="updateScore(1, -1)" class="w-12 h-12 rounded-full bg-cream border border-blush hover:bg-blush/40 text-2xl font-bold transition">-</button>
+
+            <button onclick="updateScore(1, 1)" class="w-14 h-14 rounded-full bg-blush hover:bg-blush/80 text-2xl font-bold shadow-sm transition">+</button>
+
+          </div>
+
+        </div>
+
+
+
+
+        <!-- Player 2 -->
+
+        <div class="bg-softwhite rounded-3xl p-6 shadow-card border border-sage/60 flex flex-col items-center gap-4">
+
+          <input
+
+            id="p2-name"
+
+            type="text"
+
+            aria-label="Player 2 name"
+
+            class="text-center font-display font-bold text-xl text-charcoal bg-transparent border-b-2 border-transparent focus:border-sage focus:outline-none px-2 py-1 rounded"
+
+          />
+
+          <div id="p2-score" class="text-6xl font-display font-bold text-charcoal">0</div>
+
+          <div class="flex items-center gap-3">
+
+            <button onclick="updateScore(2, -1)" class="w-12 h-12 rounded-full bg-cream border border-sage hover:bg-sage/40 text-2xl font-bold transition">-</button>
+
+            <button onclick="updateScore(2, 1)" class="w-14 h-14 rounded-full bg-sage hover:bg-sage/80 text-2xl font-bold shadow-sm transition">+</button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+
+      <!-- Editable Dares & Rewards Lists -->
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Silly Dares -->
+
+        <div class="bg-softwhite rounded-3xl p-6 shadow-soft border border-peach/60 space-y-4">
+
+          <h3 class="text-lg font-bold text-charcoal">🎲 Silly Dares (for the runner-up)</h3>
+
+          <form onsubmit="addListItem(event, 'dares', 'new-dare-input')" class="flex gap-2">
+
+            <input id="new-dare-input" type="text" required placeholder="Add a lighthearted dare..." class="flex-1 px-3 py-2 rounded-xl bg-cream border border-peach/60 text-sm focus:outline-none focus:ring-2 focus:ring-peach" />
+
+            <button type="submit" class="bg-peach hover:bg-peach/80 font-bold px-4 py-2 rounded-xl text-sm">Add</button>
+
+          </form>
+
+          <ul id="dares-list" class="space-y-2"></ul>
+
+        </div>
+
+
+
+
+        <!-- Fun Rewards -->
+
+        <div class="bg-softwhite rounded-3xl p-6 shadow-soft border border-sage/60 space-y-4">
+
+          <h3 class="text-lg font-bold text-charcoal">🎁 Fun Rewards (for the winner)</h3>
+
+          <form onsubmit="addListItem(event, 'rewards', 'new-reward-input')" class="flex gap-2">
+
+            <input id="new-reward-input" type="text" required placeholder="Add a fun reward..." class="flex-1 px-3 py-2 rounded-xl bg-cream border border-sage/60 text-sm focus:outline-none focus:ring-2 focus:ring-sage" />
+
+            <button type="submit" class="bg-sage hover:bg-sage/80 font-bold px-4 py-2 rounded-xl text-sm">Add</button>
+
+          </form>
+
+          <ul id="rewards-list" class="space-y-2"></ul>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+
+  </main>
+
+
+
+
+  <!-- Subtle Footer -->
+
+  <footer class="text-center py-6 px-4 text-xs text-charcoal/55">
+
+    Made with care • Everything saves automatically in your browser's local storage.
+
+  </footer>
+
+
+
+
+  <!-- ==========================================
+
+       GENERIC MODAL OVERLAY
+
+       ========================================== -->
+
+  <div id="modal-overlay" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" onclick="closeModalOnBackdrop(event)">
+
+    <div id="modal-box" class="bg-softwhite rounded-3xl max-w-md w-full p-6 shadow-card border border-blush/50 relative max-h-[90vh] overflow-y-auto" role="document">
+
+      <button type="button" onclick="closeModal()" aria-label="Close dialog" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-cream hover:bg-blush/40 flex items-center justify-center text-sm font-bold text-charcoal/70">✕</button>
+
+      <div id="modal-content"></div>
+
+    </div>
+
+  </div>
+
+
+
+
+  <!-- Toast Notification -->
+
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 bg-charcoal text-cream px-5 py-3 rounded-2xl text-sm font-bold shadow-card opacity-0 translate-y-4 pointer-events-none"></div>
+
+
+
+
+  <!-- ==========================================
+
+       JAVASCRIPT & STATE MANAGEMENT
+
+       ========================================== -->
+
+  <script src="app.js" defer></script>
+
 </body>
+
 </html>
