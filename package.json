@@ -1,0 +1,25 @@
+{
+  "name": "just4nini-work",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app.js",
+  "scripts": {
+    "build:css": "tailwindcss -i tailwind.input.css -o styles.css --minify",
+    "test": "node --check app.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RK-Zyren03/Just4Nini.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/RK-Zyren03/Just4Nini/issues"
+  },
+  "homepage": "https://github.com/RK-Zyren03/Just4Nini#readme",
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}
