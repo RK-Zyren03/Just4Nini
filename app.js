@@ -344,11 +344,25 @@ const DATE_IDEAS = [
 
     function mergeSavedData(base, saved) {
       if (!saved || typeof saved !== 'object') return base;
+      const cleaned = removeLegacySamples(saved);
+      const points = cleaned.points && typeof cleaned.points === 'object'
+        ? { ...base.points, ...cleaned.points }
+        : base.points;
       return {
         ...base,
-        ...saved,
-        highlight: { ...base.highlight, ...(saved.highlight || {}) },
-        points: { ...base.points, ...(saved.points || {}) }
+        ...cleaned,
+        highlight: { ...base.highlight, ...(cleaned.highlight || {}) },
+        memories: Array.isArray(cleaned.memories) ? cleaned.memories : [],
+        letters: Array.isArray(cleaned.letters) ? cleaned.letters : [],
+        diary: Array.isArray(cleaned.diary) ? cleaned.diary : [],
+        jar: Array.isArray(cleaned.jar) ? cleaned.jar : [],
+        dateIdeas: Array.isArray(cleaned.dateIdeas) ? cleaned.dateIdeas : [],
+        archive: Array.isArray(cleaned.archive) ? cleaned.archive : [],
+        points: {
+          ...points,
+          dares: Array.isArray(points.dares) ? points.dares : [],
+          rewards: Array.isArray(points.rewards) ? points.rewards : []
+        }
       };
     }
 
@@ -1005,16 +1019,19 @@ const DATE_IDEAS = [
     async function deleteMoment(id) {
       const moment = sharedMedia.find(item => item.id === id);
       if (!moment || moment.uploaded_by !== currentUser?.id) return;
-      const { error: storageError } = await supabaseClient.storage
-        .from('pair-moments')
-        .remove([moment.storage_path]);
-      if (storageError) throw storageError;
       const { error: metadataError } = await supabaseClient
         .from('shared_media')
         .delete()
         .eq('id', id)
         .eq('couple_id', currentCouple.id);
       if (metadataError) throw metadataError;
+      const { error: storageError } = await supabaseClient.storage
+        .from('pair-moments')
+        .remove([moment.storage_path]);
+      if (storageError) {
+        await fetchSharedMedia();
+        throw new Error(`Moment removed from the scrapbook, but its file cleanup failed: ${storageError.message}`);
+      }
       await fetchSharedMedia();
       showToast('Moment removed.');
     }
@@ -1124,9 +1141,11 @@ const DATE_IDEAS = [
         const who = event.with_person === '1' ? state.points.p1Name
           : event.with_person === '2' ? state.points.p2Name : 'Both of you';
         const reminder = Number(event.reminder_minutes) > 0
-          ? `Reminder ${Number(event.reminder_minutes) >= 60
-            ? `${Number(event.reminder_minutes) / 60}h`
-            : `${event.reminder_minutes}m`} before`
+          ? `Reminder ${Number(event.reminder_minutes) === 1440
+            ? '1 day'
+            : Number(event.reminder_minutes) >= 60
+              ? `${Number(event.reminder_minutes) / 60}h`
+              : `${event.reminder_minutes}m`} before`
           : 'No reminder';
         return `<article class="rounded-2xl border border-lavender/60 bg-cream p-4 flex items-start justify-between gap-4">
           <div class="min-w-0">
@@ -1580,7 +1599,8 @@ const DATE_IDEAS = [
 
       e.preventDefault();
 
-      if (document.getElementById('eh-archive-old').checked) {
+      if (document.getElementById('eh-archive-old').checked
+        && (state.highlight.month || state.highlight.title)) {
 
         state.archive.unshift({
 
@@ -1759,6 +1779,8 @@ const DATE_IDEAS = [
       });
 
       e.target.reset();
+
+      document.getElementById('mem-date').value = getLocalDateString();
 
       toggleEl('add-memory-form');
 
