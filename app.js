@@ -25,6 +25,12 @@ const DATE_IDEAS = [
   'Make a dessert from ingredients already at home',
   'Visit a farmers market and choose one new ingredient'
 ];
+const ACTIVITY_POINT_RANGES = {
+  date: { label: 'Date completed', min: 2, max: 5 },
+  dare: { label: 'Dare completed', min: 1, max: 3 },
+  thoughtful: { label: 'Thoughtful gesture', min: 1, max: 4 },
+  challenge: { label: 'Shared challenge', min: 1, max: 5 }
+};
 
     function getLocalDateString(date = new Date()) {
       const year = date.getFullYear();
@@ -231,7 +237,7 @@ const DATE_IDEAS = [
         p2Name: 'Player 2',
 
         p2Score: 2,
-
+        scoreHistory: [],
         dares: [
 
           'Send a voice note singing a cartoon theme song',
@@ -269,6 +275,7 @@ const DATE_IDEAS = [
         p1Score: 0,
         p2Name: 'Person 2',
         p2Score: 0,
+        scoreHistory: [],
         dares: [],
         rewards: []
       }
@@ -291,6 +298,7 @@ const DATE_IDEAS = [
     let reminderInterval = null;
     let calendarCursor = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
     let selectedDateIdea = '';
+    let dateWheelSpinning = false;
     let sharedSaveTimer = null;
     const remindersShown = new Set();
 
@@ -361,7 +369,8 @@ const DATE_IDEAS = [
         points: {
           ...points,
           dares: Array.isArray(points.dares) ? points.dares : [],
-          rewards: Array.isArray(points.rewards) ? points.rewards : []
+          rewards: Array.isArray(points.rewards) ? points.rewards : [],
+          scoreHistory: Array.isArray(points.scoreHistory) ? points.scoreHistory : []
         }
       };
     }
@@ -1241,19 +1250,100 @@ const DATE_IDEAS = [
       const list = document.getElementById('custom-date-ideas');
       if (!state.dateIdeas.length) {
         list.innerHTML = '<li class="sm:col-span-2 text-center text-sm text-charcoal/60 py-4">Your saved ideas will show up here.</li>';
-        return;
+      } else {
+        list.innerHTML = state.dateIdeas.map(idea => `<li class="flex items-center justify-between gap-3 bg-softwhite border border-sage/50 rounded-2xl p-4 text-sm">
+          <span>${escapeHtml(idea.text)}</span>
+          <button type="button" data-remove-idea="${escapeHtml(idea.id)}" aria-label="Remove idea ${escapeHtml(idea.text)}" class="font-bold text-charcoal/55 hover:text-charcoal">×</button>
+        </li>`).join('');
       }
-      list.innerHTML = state.dateIdeas.map(idea => `<li class="flex items-center justify-between gap-3 bg-softwhite border border-sage/50 rounded-2xl p-4 text-sm">
-        <span>${escapeHtml(idea.text)}</span>
-        <button type="button" data-remove-idea="${escapeHtml(idea.id)}" aria-label="Remove idea ${escapeHtml(idea.text)}" class="font-bold text-charcoal/55 hover:text-charcoal">×</button>
-      </li>`).join('');
+      drawDateIdeaWheel();
     }
 
-    function pickDateIdea() {
-      const ideas = [...DATE_IDEAS, ...state.dateIdeas.map(idea => idea.text)];
-      selectedDateIdea = ideas[Math.floor(Math.random() * ideas.length)];
-      document.getElementById('date-idea-text').textContent = selectedDateIdea;
-      document.getElementById('schedule-date-idea').disabled = false;
+    function getDateIdeas() {
+      return [...DATE_IDEAS, ...state.dateIdeas.map(idea => idea.text)];
+    }
+
+    function drawDateIdeaWheel() {
+      const canvas = document.getElementById('date-idea-wheel');
+      if (!canvas || dateWheelSpinning) return;
+      const context = canvas.getContext('2d');
+      const ideas = getDateIdeas();
+      const center = canvas.width / 2;
+      const radius = center - 8;
+      const slice = (Math.PI * 2) / ideas.length;
+      const colors = ['#D8C8F0', '#B8DEC9', '#E9E0F7', '#F0EDF8', '#C8E8D7'];
+      context.clearRect(0, 0, canvas.width, canvas.height);
+
+      ideas.forEach((idea, index) => {
+        const start = -Math.PI / 2 - slice / 2 + index * slice;
+        const end = start + slice;
+        const middle = start + slice / 2;
+        context.beginPath();
+        context.moveTo(center, center);
+        context.arc(center, center, radius, start, end);
+        context.closePath();
+        context.fillStyle = colors[index % colors.length];
+        context.fill();
+        context.strokeStyle = '#FFFEFF';
+        context.lineWidth = 3;
+        context.stroke();
+
+        const maxLabelLength = ideas.length > 24 ? 7 : ideas.length > 15 ? 10 : 15;
+        const label = idea.length > maxLabelLength ? `${idea.slice(0, maxLabelLength - 1)}…` : idea;
+        context.save();
+        context.translate(center, center);
+        context.rotate(middle);
+        context.textAlign = 'right';
+        context.textBaseline = 'middle';
+        context.fillStyle = '#202A35';
+        context.font = `bold ${ideas.length > 20 ? 10 : 12}px Nunito, sans-serif`;
+        context.fillText(label, radius - 14, 0);
+        context.restore();
+      });
+
+      context.beginPath();
+      context.arc(center, center, 23, 0, Math.PI * 2);
+      context.fillStyle = '#FFFEFF';
+      context.fill();
+      context.strokeStyle = '#D6C3EE';
+      context.lineWidth = 3;
+      context.stroke();
+
+      canvas.style.transition = 'none';
+      canvas.style.transform = 'rotate(0deg)';
+    }
+
+    function spinDateIdeaWheel() {
+      if (dateWheelSpinning) return;
+      const ideas = getDateIdeas();
+      const selectedIndex = Math.floor(Math.random() * ideas.length);
+      const canvas = document.getElementById('date-idea-wheel');
+      const button = document.getElementById('spin-date-wheel');
+      const sliceDegrees = 360 / ideas.length;
+      const finalRotation = 360 * 6 - selectedIndex * sliceDegrees;
+      dateWheelSpinning = true;
+      button.disabled = true;
+      document.querySelectorAll('#custom-date-ideas button, #date-idea-form button, #date-idea-form input')
+        .forEach(control => { control.disabled = true; });
+      document.getElementById('date-idea-text').textContent = 'The wheel is spinning…';
+      document.getElementById('schedule-date-idea').disabled = true;
+      canvas.style.transition = 'transform 5s cubic-bezier(0.12, 0.78, 0.15, 1)';
+      requestAnimationFrame(() => {
+        canvas.style.transform = `rotate(${finalRotation}deg)`;
+      });
+
+      canvas.addEventListener('transitionend', () => {
+        selectedDateIdea = ideas[selectedIndex];
+        document.getElementById('date-idea-text').textContent = `🎉 ${selectedDateIdea}`;
+        document.getElementById('schedule-date-idea').disabled = false;
+        button.disabled = false;
+        document.querySelectorAll('#date-idea-form button, #date-idea-form input')
+          .forEach(control => { control.disabled = false; });
+        document.querySelectorAll('#custom-date-ideas button')
+          .forEach(control => { control.disabled = false; });
+        dateWheelSpinning = false;
+        drawDateIdeaWheel();
+      }, { once: true });
     }
 
     async function saveCalendarPlan(event) {
@@ -1327,18 +1417,19 @@ const DATE_IDEAS = [
         showToast(permission === 'granted' ? 'Browser reminders enabled while this page is open.' : 'Notification permission was not granted.');
         checkScheduledReminders();
       });
-      document.getElementById('pick-date-idea').addEventListener('click', pickDateIdea);
+      document.getElementById('spin-date-wheel').addEventListener('click', spinDateIdeaWheel);
       document.getElementById('schedule-date-idea').addEventListener('click', scheduleSelectedDateIdea);
       document.getElementById('date-idea-form').addEventListener('submit', event => {
         saveCustomDateIdea(event).catch(error => showToast(`Could not save idea: ${error.message}`));
       });
       document.getElementById('custom-date-ideas').addEventListener('click', event => {
         const button = event.target.closest('[data-remove-idea]');
-        if (!button) return;
+        if (!button || dateWheelSpinning) return;
         state.dateIdeas = state.dateIdeas.filter(idea => idea.id !== button.dataset.removeIdea);
         saveData();
         renderDateIdeas();
       });
+      document.getElementById('score-activity-form').addEventListener('submit', awardActivityPoints);
       document.getElementById('event-start').value =
         toLocalDateTimeInput(new Date(Date.now() + 60 * 60 * 1000));
     }
@@ -2295,6 +2386,19 @@ const DATE_IDEAS = [
       document.getElementById('p1-score').textContent = p.p1Score;
 
       document.getElementById('p2-score').textContent = p.p2Score;
+      document.querySelector('#score-activity-form [name="player"] option[value="1"]').textContent = p.p1Name;
+      document.querySelector('#score-activity-form [name="player"] option[value="2"]').textContent = p.p2Name;
+      const history = document.getElementById('score-history');
+      history.innerHTML = p.scoreHistory.length
+        ? [...p.scoreHistory].slice(-8).reverse().map(item => {
+          const playerName = item.player === 1 ? p.p1Name : p.p2Name;
+          const detail = item.details ? ` · ${escapeHtml(item.details)}` : '';
+          return `<li class="flex items-start justify-between gap-3 rounded-xl bg-cream px-3 py-2 text-sm">
+            <span><strong>${escapeHtml(playerName)}</strong> · ${escapeHtml(item.activity)}${detail}<span class="block text-xs text-charcoal/55">${escapeHtml(new Date(item.createdAt).toLocaleString())}</span></span>
+            <strong class="shrink-0 text-forest">+${escapeHtml(item.points)} pts</strong>
+          </li>`;
+        }).join('')
+        : '<li class="text-sm text-charcoal/60">No point rolls yet. Log something fun to get started.</li>';
 
 
 
@@ -2366,13 +2470,43 @@ const DATE_IDEAS = [
       state.points.p1Score = 0;
 
       state.points.p2Score = 0;
+      state.points.scoreHistory = [];
 
       saveData();
 
       renderPoints();
 
       showToast('Scores reset for the new month!');
+    }
 
+    function awardActivityPoints(event) {
+      event.preventDefault();
+      if (!currentUser || !currentMembership) {
+        showToast('Sign in to log a scored activity.');
+        return;
+      }
+      const form = event.currentTarget;
+      const player = Number(form.elements.player.value);
+      const activity = ACTIVITY_POINT_RANGES[form.elements.activity.value];
+      if (![1, 2].includes(player) || !activity) {
+        showToast('Choose a person and activity before rolling.');
+        return;
+      }
+      const points = Math.floor(Math.random() * (activity.max - activity.min + 1)) + activity.min;
+      if (player === 1) state.points.p1Score += points;
+      else state.points.p2Score += points;
+      state.points.scoreHistory.push({
+        id: crypto.randomUUID(),
+        player,
+        activity: activity.label,
+        details: form.elements.details.value.trim(),
+        points,
+        createdAt: new Date().toISOString()
+      });
+      form.reset();
+      saveData();
+      renderPoints();
+      showToast(`🎲 ${activity.label}: rolled +${points} points!`);
     }
 
 

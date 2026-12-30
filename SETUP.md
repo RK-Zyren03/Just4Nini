@@ -15,7 +15,7 @@ Do not enter or publish a Supabase `service_role` or secret key. The browser onl
 
 ## Features and privacy
 
-Memories, letters, diary entries, notes, nicknames, dares, rewards, and custom date ideas sync through the private shared space. Calendar events, virtual flowers, and moments sync in real time. Drawings, photos, and videos (including HEIC photos and MOV videos from phones) can be marked shared or private; private moments are only visible to the person who uploaded them. Media is held in a private Supabase Storage bucket, with signed links and a 50 MB per-file limit. Only the uploader can remove their media. Virtual flowers are shared with both people, or can be addressed to one person's nickname.
+Memories, letters, diary entries, notes, nicknames, dares, rewards, and custom date ideas sync through the private shared space. The date idea picker includes a spinning wheel of built-in and custom ideas. The monthly scoreboard can roll random points for logged dates, dares, thoughtful gestures, and shared challenges. Calendar events, virtual flowers, and moments sync in real time. Drawings, photos, and videos (including HEIC photos and MOV videos from phones) can be marked shared or private; private moments are only visible to the person who uploaded them. Media is held in a private Supabase Storage bucket, with signed links and a 50 MB per-file limit. Only the uploader can remove their media. Virtual flowers are shared with both people, or can be addressed to one person's nickname.
 
 Existing user-created local entries are retained and moved into the pair's shared data when the first member connects; built-in starter/demo entries are removed.
 
