@@ -862,6 +862,7 @@ const DATE_IDEAS = [
       if (!rows.length) {
         sharedMedia = [];
         renderCreativeCorner();
+        renderTimeline();
         return;
       }
       const { data: urls, error: urlError } = await supabaseClient.storage
@@ -875,6 +876,7 @@ const DATE_IDEAS = [
         return { ...row, signedUrl };
       });
       renderCreativeCorner();
+      renderTimeline();
     }
 
     async function fetchVirtualFlowers() {
@@ -953,7 +955,7 @@ const DATE_IDEAS = [
         .upload(path, file, { contentType: file.type, upsert: false });
       if (uploadError) throw uploadError;
 
-      const { error: metadataError } = await supabaseClient.from('shared_media').insert({
+      const { data: metadata, error: metadataError } = await supabaseClient.from('shared_media').insert({
         couple_id: currentCouple.id,
         uploaded_by: currentUser.id,
         storage_path: path,
@@ -963,7 +965,7 @@ const DATE_IDEAS = [
         file_size_bytes: file.size,
         caption: caption.trim(),
         visibility
-      });
+      }).select('id').single();
       if (metadataError) {
         const { error: cleanupError } = await supabaseClient.storage.from('pair-moments').remove([path]);
         if (cleanupError) {
@@ -972,6 +974,7 @@ const DATE_IDEAS = [
         throw metadataError;
       }
       await fetchSharedMedia();
+      return metadata.id;
     }
 
     async function saveDrawing(event) {
@@ -1011,6 +1014,36 @@ const DATE_IDEAS = [
         );
         form.reset();
         showToast('Your moment was uploaded.');
+      } finally {
+        submitButton.disabled = false;
+      }
+    }
+
+    async function saveMemory(event) {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const submitButton = form.querySelector('[type="submit"]');
+      const file = document.getElementById('mem-file').files[0];
+      submitButton.disabled = true;
+      try {
+        const mediaId = file
+          ? await uploadMedia(file, 'image', document.getElementById('mem-note').value, 'shared')
+          : '';
+        state.memories.push({
+          id: crypto.randomUUID(),
+          title: document.getElementById('mem-title').value.trim(),
+          date: document.getElementById('mem-date').value,
+          emoji: document.getElementById('mem-emoji').value.trim() || '📸',
+          image: document.getElementById('mem-image').value.trim(),
+          mediaId,
+          note: document.getElementById('mem-note').value.trim()
+        });
+        form.reset();
+        document.getElementById('mem-date').value = getLocalDateString();
+        toggleEl('add-memory-form');
+        saveData();
+        renderTimeline();
+        showToast('Memory pinned to timeline! 📸');
       } finally {
         submitButton.disabled = false;
       }
@@ -1717,9 +1750,8 @@ const DATE_IDEAS = [
 
           <div class="aspect-square w-full rounded-xl bg-gradient-to-br from-cream via-peach/30 to-blush/30 flex items-center justify-center overflow-hidden mb-4">
 
-            ${mem.image
-
-              ? `<img src="${escapeHtml(mem.image)}" data-fallback-emoji="${escapeHtml(mem.emoji || '📸')}" alt="${escapeHtml(mem.title)}" class="w-full h-full object-cover" />`
+            ${(sharedMedia.find(item => item.id === mem.mediaId)?.signedUrl || mem.image)
+              ? `<img src="${escapeHtml(sharedMedia.find(item => item.id === mem.mediaId)?.signedUrl || mem.image)}" data-fallback-emoji="${escapeHtml(mem.emoji || '📸')}" alt="${escapeHtml(mem.title)}" class="w-full h-full object-cover" />`
 
               : `<span class="text-6xl">${escapeHtml(mem.emoji || '📸')}</span>`
 
@@ -1758,38 +1790,8 @@ const DATE_IDEAS = [
 
 
 
-    document.getElementById('add-memory-form').addEventListener('submit', e => {
-
-      e.preventDefault();
-
-      state.memories.push({
-
-        id: 'm' + Date.now(),
-
-        title: document.getElementById('mem-title').value.trim(),
-
-        date: document.getElementById('mem-date').value,
-
-        emoji: document.getElementById('mem-emoji').value.trim() || '📸',
-
-        image: document.getElementById('mem-image').value.trim(),
-
-        note: document.getElementById('mem-note').value.trim()
-
-      });
-
-      e.target.reset();
-
-      document.getElementById('mem-date').value = getLocalDateString();
-
-      toggleEl('add-memory-form');
-
-      saveData();
-
-      renderTimeline();
-
-      showToast('Memory pinned to timeline! 📸');
-
+    document.getElementById('add-memory-form').addEventListener('submit', event => {
+      saveMemory(event).catch(error => showToast(`Could not save memory: ${error.message}`));
     });
 
 
