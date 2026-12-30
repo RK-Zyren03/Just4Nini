@@ -937,8 +937,13 @@ const DATE_IDEAS = [
     async function uploadMedia(file, mediaType, caption, visibility) {
       if (!currentCouple || !currentUser) throw new Error('Sign in and join your shared space before saving moments.');
       const maxSize = 50 * 1024 * 1024;
-      const allowedTypes = new Set(['image/png', 'image/jpeg', 'image/gif', 'image/webp', 'video/mp4', 'video/webm']);
-      if (!file || !allowedTypes.has(file.type)) throw new Error('Choose a PNG, JPEG, GIF, WebP, MP4, or WebM file.');
+      const allowedTypes = new Set([
+        'image/png', 'image/jpeg', 'image/gif', 'image/webp', 'image/heic', 'image/heif',
+        'video/mp4', 'video/webm', 'video/quicktime'
+      ]);
+      if (!file || !allowedTypes.has(file.type)) {
+        throw new Error('Choose a PNG, JPEG, GIF, WebP, HEIC, MP4, WebM, or MOV file.');
+      }
       if (file.size < 1 || file.size > maxSize) throw new Error('Each file must be 50 MB or less.');
       if ((mediaType === 'drawing' && file.type !== 'image/png')
         || (mediaType === 'image' && !file.type.startsWith('image/'))
@@ -947,7 +952,8 @@ const DATE_IDEAS = [
       }
       const extensionByType = {
         'image/png': 'png', 'image/jpeg': 'jpg', 'image/gif': 'gif',
-        'image/webp': 'webp', 'video/mp4': 'mp4', 'video/webm': 'webm'
+        'image/webp': 'webp', 'image/heic': 'heic', 'image/heif': 'heif',
+        'video/mp4': 'mp4', 'video/webm': 'webm', 'video/quicktime': 'mov'
       };
       const path = `${currentCouple.id}/${currentUser.id}/${crypto.randomUUID()}.${extensionByType[file.type]}`;
       const { error: uploadError } = await supabaseClient.storage
