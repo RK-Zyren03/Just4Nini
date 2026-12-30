@@ -287,6 +287,7 @@ const DATE_IDEAS = [
     let realtimeChannel = null;
     let calendarEvents = [];
     let sharedMedia = [];
+    let showBookmarksOnly = false;
     let virtualFlowers = [];
     let reminderInterval = null;
     let calendarCursor = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
@@ -555,6 +556,12 @@ const DATE_IDEAS = [
           table: 'shared_media',
           filter: `couple_id=eq.${currentCouple.id}`
         }, () => fetchSharedMedia().catch(error => showToast(`Moment sync failed: ${error.message}`)))
+        .on('postgres_changes', {
+          event: '*',
+          schema: 'public',
+          table: 'shared_media_reactions',
+          filter: `couple_id=eq.${currentCouple.id}`
+        }, () => fetchSharedMedia().catch(error => showToast(`Gallery reaction sync failed: ${error.message}`)))
         .on('postgres_changes', {
           event: '*',
           schema: 'public',
@@ -865,15 +872,28 @@ const DATE_IDEAS = [
         renderTimeline();
         return;
       }
-      const { data: urls, error: urlError } = await supabaseClient.storage
-        .from('pair-moments')
-        .createSignedUrls(rows.map(row => row.storage_path), 3600);
+      const [urlResult, reactionResult] = await Promise.all([
+        supabaseClient.storage.from('pair-moments').createSignedUrls(rows.map(row => row.storage_path), 3600),
+        supabaseClient.from('shared_media_reactions')
+          .select('media_id,user_id,reaction')
+          .eq('couple_id', currentCouple.id)
+          .in('media_id', rows.map(row => row.id))
+      ]);
+      const { data: urls, error: urlError } = urlResult;
       if (urlError) throw urlError;
+      if (reactionResult.error) throw reactionResult.error;
       const urlsByPath = new Map(urls.map(item => [item.path, item.signedUrl]));
       sharedMedia = rows.map(row => {
         const signedUrl = urlsByPath.get(row.storage_path);
         if (!signedUrl) throw new Error(`Could not create a secure link for ${row.file_name}.`);
-        return { ...row, signedUrl };
+        const reactions = reactionResult.data.filter(item => item.media_id === row.id);
+        return {
+          ...row,
+          signedUrl,
+          likes: reactions.filter(item => item.reaction === 'like').length,
+          likedByMe: reactions.some(item => item.reaction === 'like' && item.user_id === currentUser.id),
+          savedByMe: reactions.some(item => item.reaction === 'bookmark' && item.user_id === currentUser.id)
+        };
       });
       renderCreativeCorner();
       renderTimeline();
@@ -900,13 +920,20 @@ const DATE_IDEAS = [
       const removeButton = moment.uploaded_by === currentUser?.id
         ? `<button type="button" data-delete-moment="${escapeHtml(moment.id)}" class="text-xs font-bold text-charcoal/60 hover:text-charcoal">Remove</button>`
         : '';
+      const mediaLabel = moment.media_type === 'drawing' ? 'Drawing' : moment.media_type === 'video' ? 'Video' : 'Photo';
+      const controls = random ? '' : `<div class="flex flex-wrap items-center gap-2 pt-1">
+        <button type="button" data-reaction="like" data-moment-id="${escapeHtml(moment.id)}" aria-pressed="${moment.likedByMe}" aria-label="${moment.likedByMe ? 'Unlike' : 'Like'} this moment, ${moment.likes} likes" class="rounded-full border border-blush/60 px-3 py-1.5 text-xs font-semibold ${moment.likedByMe ? 'bg-blush/50' : 'bg-softwhite'}">♥ ${moment.likedByMe ? 'Liked' : 'Like'} · ${moment.likes}</button>
+        <button type="button" data-reaction="bookmark" data-moment-id="${escapeHtml(moment.id)}" aria-pressed="${moment.savedByMe}" class="rounded-full border border-lavender/60 px-3 py-1.5 text-xs font-semibold ${moment.savedByMe ? 'bg-lavender/50' : 'bg-softwhite'}">${moment.savedByMe ? '★ Bookmarked' : '☆ Bookmark'}</button>
+        <button type="button" data-download-moment="${escapeHtml(moment.id)}" class="rounded-full border border-sage/60 bg-softwhite px-3 py-1.5 text-xs font-semibold">Download</button>
+      </div>`;
       return `<article class="rounded-2xl border border-lavender/60 bg-cream p-3 space-y-2">
         ${mediaElement}
-        ${moment.caption ? `<p class="text-sm whitespace-pre-wrap">${escapeHtml(moment.caption)}</p>` : ''}
+        ${moment.caption ? `<p class="text-sm whitespace-pre-wrap"><span class="font-semibold">Note:</span> ${escapeHtml(moment.caption)}</p>` : ''}
         <div class="flex items-center justify-between gap-2 text-xs text-charcoal/60">
-          <span>${escapeHtml(visibility)} · ${escapeHtml(owner?.nickname || 'You')} · ${escapeHtml(new Date(moment.created_at).toLocaleDateString())}</span>
+          <span>${escapeHtml(mediaLabel)} · ${escapeHtml(visibility)} · ${escapeHtml(owner?.nickname || 'You')} · Uploaded ${escapeHtml(new Date(moment.created_at).toLocaleDateString())}</span>
           ${random ? '' : removeButton}
         </div>
+        ${controls}
       </article>`;
     }
 
@@ -914,9 +941,17 @@ const DATE_IDEAS = [
       const gallery = document.getElementById('shared-gallery');
       const flowers = document.getElementById('flower-feed');
       if (!gallery || !flowers) return;
-      gallery.innerHTML = sharedMedia.length
-        ? sharedMedia.map(moment => renderMomentCard(moment)).join('')
-        : '<p class="sm:col-span-2 lg:col-span-3 text-center text-sm text-charcoal/60 py-5">Your saved drawings and moments will show up here.</p>';
+      const galleryItems = showBookmarksOnly ? sharedMedia.filter(moment => moment.savedByMe) : sharedMedia;
+      const bookmarksButton = document.getElementById('show-bookmarks-button');
+      if (bookmarksButton) {
+        bookmarksButton.textContent = showBookmarksOnly ? 'Show all moments' : 'Show my bookmarks';
+        bookmarksButton.setAttribute('aria-pressed', String(showBookmarksOnly));
+      }
+      gallery.innerHTML = galleryItems.length
+        ? galleryItems.map(moment => renderMomentCard(moment)).join('')
+        : showBookmarksOnly
+          ? '<p class="sm:col-span-2 lg:col-span-3 text-center text-sm text-charcoal/60 py-5">You have not bookmarked any moments yet.</p>'
+          : '<p class="sm:col-span-2 lg:col-span-3 text-center text-sm text-charcoal/60 py-5">Your saved drawings and moments will show up here.</p>';
       flowers.innerHTML = virtualFlowers.length
         ? virtualFlowers.map(flower => {
           const sender = pairMembers.find(member => member.user_id === flower.created_by);
@@ -1075,6 +1110,44 @@ const DATE_IDEAS = [
       showToast('Moment removed.');
     }
 
+    async function toggleMediaReaction(id, reaction) {
+      const moment = sharedMedia.find(item => item.id === id);
+      if (!moment || !currentCouple || !currentUser) return;
+      const isActive = reaction === 'like' ? moment.likedByMe : moment.savedByMe;
+      const query = supabaseClient.from('shared_media_reactions');
+      const result = isActive
+        ? await query.delete()
+          .eq('couple_id', currentCouple.id)
+          .eq('media_id', id)
+          .eq('user_id', currentUser.id)
+          .eq('reaction', reaction)
+        : await query.insert({
+          couple_id: currentCouple.id,
+          media_id: id,
+          user_id: currentUser.id,
+          reaction
+        });
+      if (result.error) throw result.error;
+      await fetchSharedMedia();
+    }
+
+    async function downloadMoment(id) {
+      const moment = sharedMedia.find(item => item.id === id);
+      if (!moment) return;
+      const fileName = moment.file_name.replace(/[\\/\r\n"]/g, '_').slice(0, 160) || 'moment';
+      const { data, error } = await supabaseClient.storage
+        .from('pair-moments')
+        .createSignedUrl(moment.storage_path, 3600, { download: fileName });
+      if (error) throw error;
+      const link = document.createElement('a');
+      link.href = data.signedUrl;
+      link.download = fileName;
+      link.rel = 'noopener';
+      document.body.append(link);
+      link.click();
+      link.remove();
+    }
+
     async function sendVirtualFlowers(event) {
       event.preventDefault();
       if (!currentCouple || !currentUser) throw new Error('Sign in and join your shared space before sending flowers.');
@@ -1154,8 +1227,21 @@ const DATE_IDEAS = [
         sendVirtualFlowers(event).catch(error => showToast(`Could not send flowers: ${error.message}`));
       });
       document.getElementById('shared-gallery').addEventListener('click', event => {
-        const button = event.target.closest('[data-delete-moment]');
-        if (button) deleteMoment(button.dataset.deleteMoment).catch(error => showToast(`Could not remove moment: ${error.message}`));
+        const button = event.target.closest('button');
+        if (!button) return;
+        if (button.dataset.deleteMoment) {
+          deleteMoment(button.dataset.deleteMoment).catch(error => showToast(`Could not remove moment: ${error.message}`));
+        } else if (button.dataset.reaction) {
+          toggleMediaReaction(button.dataset.momentId, button.dataset.reaction)
+            .catch(error => showToast(`Could not update gallery reaction: ${error.message}`));
+        } else if (button.dataset.downloadMoment) {
+          downloadMoment(button.dataset.downloadMoment)
+            .catch(error => showToast(`Could not download moment: ${error.message}`));
+        }
+      });
+      document.getElementById('show-bookmarks-button').addEventListener('click', () => {
+        showBookmarksOnly = !showBookmarksOnly;
+        renderCreativeCorner();
       });
       document.getElementById('random-moment').addEventListener('click', showRandomSharedMoment);
     }

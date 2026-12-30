@@ -61,6 +61,18 @@ alter table public.shared_media
 create index if not exists shared_media_couple_created_idx
   on public.shared_media (couple_id, created_at desc);
 
+create table if not exists public.shared_media_reactions (
+  couple_id uuid not null references public.couples(id) on delete cascade,
+  media_id uuid not null references public.shared_media(id) on delete cascade,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  reaction text not null check (reaction in ('like', 'bookmark')),
+  created_at timestamptz not null default now(),
+  primary key (media_id, user_id, reaction)
+);
+
+create index if not exists shared_media_reactions_couple_media_idx
+  on public.shared_media_reactions (couple_id, media_id);
+
 create table if not exists public.virtual_flowers (
   id uuid primary key default gen_random_uuid(),
   couple_id uuid not null references public.couples(id) on delete cascade,
@@ -175,14 +187,16 @@ alter table public.couple_members enable row level security;
 alter table public.couple_data enable row level security;
 alter table public.calendar_events enable row level security;
 alter table public.shared_media enable row level security;
+alter table public.shared_media_reactions enable row level security;
 alter table public.virtual_flowers enable row level security;
 
 revoke all on public.couples, public.couple_members, public.couple_data,
-  public.calendar_events, public.shared_media, public.virtual_flowers from anon, authenticated;
+  public.calendar_events, public.shared_media, public.shared_media_reactions, public.virtual_flowers from anon, authenticated;
 grant select on public.couples, public.couple_members to authenticated;
 grant update (nickname) on public.couple_members to authenticated;
 grant select, insert, update, delete on public.couple_data, public.calendar_events to authenticated;
 grant select, insert, delete on public.shared_media, public.virtual_flowers to authenticated;
+grant select, insert, delete on public.shared_media_reactions to authenticated;
 
 drop policy if exists "Members can read their shared space" on public.couples;
 create policy "Members can read their shared space"
@@ -239,6 +253,44 @@ drop policy if exists "Uploaders can remove their own media" on public.shared_me
 create policy "Uploaders can remove their own media"
   on public.shared_media for delete to authenticated
   using (public.is_couple_member(couple_id) and uploaded_by = (select auth.uid()));
+
+drop policy if exists "Members can view visible moment reactions" on public.shared_media_reactions;
+create policy "Members can view visible moment reactions"
+  on public.shared_media_reactions for select to authenticated
+  using (
+    public.is_couple_member(couple_id)
+    and (
+      user_id = (select auth.uid())
+      or (
+        reaction = 'like'
+        and exists (
+          select 1 from public.shared_media as media
+          where media.id = shared_media_reactions.media_id
+            and media.couple_id = shared_media_reactions.couple_id
+            and media.visibility = 'shared'
+        )
+      )
+    )
+  );
+
+drop policy if exists "Members can react to visible moments" on public.shared_media_reactions;
+create policy "Members can react to visible moments"
+  on public.shared_media_reactions for insert to authenticated
+  with check (
+    public.is_couple_member(couple_id)
+    and user_id = (select auth.uid())
+    and exists (
+      select 1 from public.shared_media as media
+      where media.id = shared_media_reactions.media_id
+        and media.couple_id = shared_media_reactions.couple_id
+        and (media.visibility = 'shared' or media.uploaded_by = (select auth.uid()))
+    )
+  );
+
+drop policy if exists "Members can remove their own moment reactions" on public.shared_media_reactions;
+create policy "Members can remove their own moment reactions"
+  on public.shared_media_reactions for delete to authenticated
+  using (public.is_couple_member(couple_id) and user_id = (select auth.uid()));
 
 drop policy if exists "Members can view virtual flowers" on public.virtual_flowers;
 create policy "Members can view virtual flowers"
@@ -332,6 +384,12 @@ begin
     where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'shared_media'
   ) then
     execute 'alter publication supabase_realtime add table public.shared_media';
+  end if;
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'shared_media_reactions'
+  ) then
+    execute 'alter publication supabase_realtime add table public.shared_media_reactions';
   end if;
   if not exists (
     select 1 from pg_publication_tables
