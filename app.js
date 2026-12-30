@@ -330,15 +330,24 @@ const STORAGE_KEY = 'cozy_scrapbook_v1';
 
 
 
+    let modalTrigger = null;
+
+    function getModalFocusableElements(overlay) {
+      return [...overlay.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )].filter(element => !element.closest('[hidden]') && element.getClientRects().length > 0);
+    }
+
     function openModal(html) {
       const overlay = document.getElementById('modal-overlay');
+      if (overlay.classList.contains('hidden')) modalTrigger = document.activeElement;
       document.getElementById('modal-content').innerHTML = html;
-      overlay.dataset.previousFocus = document.activeElement?.id || '';
       overlay.classList.remove('hidden');
       overlay.classList.add('flex');
       overlay.setAttribute('role', 'dialog');
       overlay.setAttribute('aria-modal', 'true');
-      const firstFocusable = overlay.querySelector('button, input, textarea, select, [tabindex]:not([tabindex="-1"])');
+      overlay.setAttribute('aria-label', 'Scrapbook dialog');
+      const firstFocusable = getModalFocusableElements(overlay)[0];
       firstFocusable?.focus();
     }
 
@@ -349,13 +358,36 @@ const STORAGE_KEY = 'cozy_scrapbook_v1';
       overlay.classList.remove('flex');
       overlay.removeAttribute('role');
       overlay.removeAttribute('aria-modal');
-      const previousId = overlay.dataset.previousFocus;
-      if (previousId) document.getElementById(previousId)?.focus();
+      overlay.removeAttribute('aria-label');
+      if (modalTrigger?.isConnected && typeof modalTrigger.focus === 'function') modalTrigger.focus();
+      modalTrigger = null;
     }
 
     document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && !document.getElementById('modal-overlay').classList.contains('hidden')) {
+      const overlay = document.getElementById('modal-overlay');
+      if (overlay.classList.contains('hidden')) return;
+
+      if (event.key === 'Escape') {
         closeModal();
+        return;
+      }
+
+      if (event.key !== 'Tab') return;
+      const focusable = getModalFocusableElements(overlay);
+      if (!focusable.length) {
+        event.preventDefault();
+        document.getElementById('modal-box').focus();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !overlay.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !overlay.contains(document.activeElement))) {
+        event.preventDefault();
+        first.focus();
       }
     });
 
@@ -847,12 +879,11 @@ const STORAGE_KEY = 'cozy_scrapbook_v1';
 
       grid.innerHTML = state.letters.map((letItem, idx) => `
 
-        <div
-
-          onclick="openLetterModal('${letItem.id}')"
-
+        <button
+          type="button"
+          data-letter-id="${escapeHtml(letItem.id)}"
+          aria-label="Open letter: ${escapeHtml(letItem.title)}"
           class="envelope-card cursor-pointer ${colors[idx % colors.length]} rounded-3xl p-6 border-2 border-white shadow-soft flex flex-col items-center text-center gap-3 relative"
-
         >
 
           <div class="w-16 h-16 rounded-full bg-white/90 shadow-sm flex items-center justify-center text-3xl">
@@ -863,13 +894,15 @@ const STORAGE_KEY = 'cozy_scrapbook_v1';
 
           <h3 class="font-bold text-charcoal text-base leading-snug">${escapeHtml(letItem.title)}</h3>
 
-          <span class="text-xs font-bold uppercase tracking-wider text-charcoal/60 bg-white/60 px-3 py-1 rounded-full">Tap to open</span>
-
-        </div>
-
+          <span class="text-xs font-bold uppercase tracking-wider text-charcoal/60 bg-white/60 px-3 py-1 rounded-full">Open letter</span>
+        </button>
       `).join('');
-
     }
+
+    document.getElementById('letters-grid').addEventListener('click', event => {
+      const button = event.target.closest('[data-letter-id]');
+      if (button) openLetterModal(button.dataset.letterId);
+    });
 
 
 
