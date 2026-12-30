@@ -45,12 +45,18 @@ create table if not exists public.shared_media (
   storage_path text not null unique,
   media_type text not null check (media_type in ('drawing', 'image', 'video')),
   file_name text not null check (char_length(file_name) <= 160),
-  mime_type text not null check (mime_type in ('image/png', 'image/jpeg', 'image/gif', 'image/webp', 'video/mp4', 'video/webm')),
+  mime_type text not null check (mime_type in ('image/png', 'image/jpeg', 'image/gif', 'image/webp', 'image/heic', 'image/heif', 'video/mp4', 'video/webm', 'video/quicktime')),
   file_size_bytes integer not null check (file_size_bytes between 1 and 52428800),
   caption text not null default '' check (char_length(caption) <= 500),
   visibility text not null default 'shared' check (visibility in ('shared', 'private')),
   created_at timestamptz not null default now()
 );
+
+alter table public.shared_media
+  drop constraint if exists shared_media_mime_type_check;
+alter table public.shared_media
+  add constraint shared_media_mime_type_check
+  check (mime_type in ('image/png', 'image/jpeg', 'image/gif', 'image/webp', 'image/heic', 'image/heif', 'video/mp4', 'video/webm', 'video/quicktime'));
 
 create index if not exists shared_media_couple_created_idx
   on public.shared_media (couple_id, created_at desc);
@@ -255,7 +261,7 @@ values (
   'pair-moments',
   false,
   52428800,
-  array['image/png', 'image/jpeg', 'image/gif', 'image/webp', 'video/mp4', 'video/webm']
+  array['image/png', 'image/jpeg', 'image/gif', 'image/webp', 'image/heic', 'image/heif', 'video/mp4', 'video/webm', 'video/quicktime']
 )
 on conflict (id) do update set
   public = false,
