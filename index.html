@@ -644,9 +644,13 @@
         <p class="text-sm text-charcoal/70">Pick something cozy, adventurous, or low-cost—or add ideas of your own.</p>
       </div>
       <div class="bg-softwhite rounded-3xl p-6 sm:p-8 shadow-card border border-lavender/60 text-center space-y-5">
-        <div id="date-idea-text" aria-live="polite" class="font-display text-xl sm:text-2xl font-bold text-charcoal">Tap the button for an idea</div>
+        <div class="relative mx-auto w-full max-w-sm">
+          <span class="absolute left-1/2 top-0 z-10 -translate-x-1/2 text-3xl leading-none text-charcoal" aria-hidden="true">▼</span>
+          <canvas id="date-idea-wheel" width="500" height="500" aria-label="Wheel of built-in and custom date ideas" role="img" class="mx-auto aspect-square w-full rounded-full shadow-card"></canvas>
+        </div>
+        <div id="date-idea-text" aria-live="polite" class="min-h-8 font-display text-xl sm:text-2xl font-bold text-charcoal">Spin the wheel for a date idea!</div>
         <div class="flex flex-wrap justify-center gap-3">
-          <button id="pick-date-idea" type="button" class="bg-lavender text-charcoal font-bold px-5 py-3 rounded-full">Pick an idea</button>
+          <button id="spin-date-wheel" type="button" class="bg-lavender text-charcoal font-bold px-5 py-3 rounded-full">🎡 Spin the wheel</button>
           <button id="schedule-date-idea" type="button" class="bg-forest text-white font-bold px-5 py-3 rounded-full" disabled>Add to calendar</button>
         </div>
       </div>
@@ -1002,7 +1006,7 @@
         <div>
 
           <h2 class="text-2xl font-bold text-charcoal">🏆 Points, Dares & Rewards</h2>
-          <p class="text-sm text-charcoal/70">A friendly monthly scoreboard for mini challenges, quizzes, and fun tie-breakers. Each person can edit their own nickname below.</p>
+          <p class="text-sm text-charcoal/70">A friendly monthly scoreboard. Log a date, dare, thoughtful gesture, or challenge to roll a random score. Each person can edit their own nickname below.</p>
 
         </div>
 
@@ -1103,8 +1107,35 @@
 
       </div>
 
+      <form id="score-activity-form" class="bg-softwhite rounded-3xl p-5 shadow-soft border border-lavender/60 space-y-4">
+        <h3 class="text-lg font-bold text-charcoal">🎲 Log something you did</h3>
+        <p class="text-sm text-charcoal/70">Choose who did it and what they did—the app will roll a random point bonus for that activity.</p>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <label class="block text-sm font-semibold">Who earned the points?
+            <select name="player" required class="mt-1 w-full px-3 py-2 rounded-xl bg-cream border border-lavender/60">
+              <option value="1">Person 1</option>
+              <option value="2">Person 2</option>
+            </select>
+          </label>
+          <label class="block text-sm font-semibold">What did they do?
+            <select name="activity" required class="mt-1 w-full px-3 py-2 rounded-xl bg-cream border border-lavender/60">
+              <option value="date">Date completed · 2–5 points</option>
+              <option value="dare">Dare completed · 1–3 points</option>
+              <option value="thoughtful">Thoughtful gesture · 1–4 points</option>
+              <option value="challenge">Shared challenge · 1–5 points</option>
+            </select>
+          </label>
+        </div>
+        <label class="block text-sm font-semibold">Add a little detail (optional)
+          <input name="details" maxlength="120" placeholder="What was the date, dare, or challenge?" class="mt-1 w-full px-3 py-2 rounded-xl bg-cream border border-lavender/60">
+        </label>
+        <button type="submit" class="w-full bg-forest text-white font-bold py-2.5 rounded-xl">Roll for points!</button>
+      </form>
 
-
+      <section class="bg-softwhite rounded-3xl p-5 shadow-soft border border-lavender/60 space-y-3" aria-labelledby="score-history-heading">
+        <h3 id="score-history-heading" class="text-lg font-bold text-charcoal">Recent point rolls</h3>
+        <ul id="score-history" class="space-y-2"></ul>
+      </section>
 
       <!-- Editable Dares & Rewards Lists -->
 
