@@ -1,4 +1,30 @@
+import { createClient } from '@supabase/supabase-js';
+
 const STORAGE_KEY = 'cozy_scrapbook_v1';
+const SUPABASE_CONFIG_KEY = 'cozy_scrapbook_supabase_config_v1';
+const COUPLE_ID_KEY = 'cozy_scrapbook_couple_id_v1';
+const DATE_IDEAS = [
+  'Make homemade pizza and invent a silly topping rating system',
+  'Take a sunset walk and bring a warm drink',
+  'Visit a bookstore and pick a book for each other',
+  'Have a board-game night with a tiny prize for the winner',
+  'Try a new dessert place and share one treat',
+  'Make a playlist together, then listen to it on a walk',
+  'Do a thrift-store challenge with a small budget',
+  'Cook a recipe neither of you has tried before',
+  'Have a picnic at a nearby park',
+  'Visit a museum or gallery on a free-entry day',
+  'Build a blanket fort and watch a favorite movie',
+  'Go stargazing with snacks and a constellation app',
+  'Take a photo walk and find five purple things',
+  'Make each other a paper postcard',
+  'Try a cozy cafe and rate the hot chocolate',
+  'Have a no-phones hour and ask each other fun questions',
+  'Pick a random neighborhood and explore it together',
+  'Do a puzzle with music and snacks',
+  'Make a dessert from ingredients already at home',
+  'Visit a farmers market and choose one new ingredient'
+];
 
     function getLocalDateString(date = new Date()) {
       const year = date.getFullYear();
@@ -12,7 +38,7 @@ const STORAGE_KEY = 'cozy_scrapbook_v1';
 
     // Friendly starter data so the site feels alive right away
 
-    const defaultData = {
+    const legacyDemoData = {
 
       highlight: {
 
@@ -230,10 +256,43 @@ const STORAGE_KEY = 'cozy_scrapbook_v1';
 
     };
 
+    const defaultData = {
+      highlight: { month: '', title: '', quote: '', note: '', emoji: '', image: '' },
+      archive: [],
+      memories: [],
+      letters: [],
+      diary: [],
+      jar: [],
+      dateIdeas: [],
+      points: {
+        p1Name: 'Person 1',
+        p1Score: 0,
+        p2Name: 'Person 2',
+        p2Score: 0,
+        dares: [],
+        rewards: []
+      }
+    };
+
 
 
 
     let state = loadData();
+
+    let supabaseClient = null;
+    let currentUser = null;
+    let currentMembership = null;
+    let currentCouple = null;
+    let pairMembers = [];
+    let realtimeChannel = null;
+    let calendarEvents = [];
+    let sharedMedia = [];
+    let virtualFlowers = [];
+    let reminderInterval = null;
+    let calendarCursor = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+    let selectedDateIdea = '';
+    let sharedSaveTimer = null;
+    const remindersShown = new Set();
 
 
 
@@ -245,10 +304,42 @@ const STORAGE_KEY = 'cozy_scrapbook_v1';
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return structuredClone(defaultData);
         const saved = JSON.parse(raw);
-        return mergeSavedData(structuredClone(defaultData), saved);
+        return mergeSavedData(structuredClone(defaultData), removeLegacySamples(saved));
       } catch (e) {
         return structuredClone(defaultData);
       }
+    }
+
+    function removeLegacySamples(saved) {
+      if (!saved || typeof saved !== 'object') return saved;
+      const migrated = { ...saved };
+      for (const key of ['memories', 'letters', 'diary', 'jar']) {
+        const sampleIds = new Set((legacyDemoData[key] || []).map(item => item.id));
+        migrated[key] = Array.isArray(saved[key]) ? saved[key].filter(item => !sampleIds.has(item?.id)) : [];
+      }
+      const sampleArchive = legacyDemoData.archive[0];
+      migrated.archive = Array.isArray(saved.archive)
+        ? saved.archive.filter(item => item?.title !== sampleArchive.title || item?.month !== sampleArchive.month)
+        : [];
+      migrated.dateIdeas = Array.isArray(saved.dateIdeas) ? saved.dateIdeas : [];
+      migrated.points = { ...defaultData.points, ...(saved.points || {}) };
+      for (const key of ['dares', 'rewards']) {
+        const sampleItems = new Set(legacyDemoData.points[key]);
+        migrated.points[key] = Array.isArray(migrated.points[key])
+          ? migrated.points[key].filter(item => !sampleItems.has(item))
+          : [];
+      }
+      if (migrated.points.p1Name === 'Player 1') migrated.points.p1Name = 'Person 1';
+      if (migrated.points.p2Name === 'Player 2') migrated.points.p2Name = 'Person 2';
+      if (migrated.points.p1Name === 'Person 1' && migrated.points.p2Name === 'Person 2'
+        && migrated.points.p1Score === 3 && migrated.points.p2Score === 2) {
+        migrated.points.p1Score = 0;
+        migrated.points.p2Score = 0;
+      }
+      if (saved.highlight?.title === legacyDemoData.highlight.title) {
+        migrated.highlight = { ...defaultData.highlight, ...(saved.highlight || {}), title: '', quote: '', note: '', emoji: '', image: '', month: '' };
+      }
+      return migrated;
     }
 
     function mergeSavedData(base, saved) {
@@ -261,7 +352,233 @@ const STORAGE_KEY = 'cozy_scrapbook_v1';
       };
     }
 
+    function showGateError(error) {
+      const element = document.getElementById('gate-error');
+      element.textContent = error?.message || String(error);
+      element.classList.remove('hidden');
+    }
 
+    function setGateStep(step) {
+      const ids = { connection: 'connection-form', auth: 'auth-step', pair: 'pair-step' };
+      for (const [name, id] of Object.entries(ids)) {
+        document.getElementById(id)?.classList.toggle('hidden', name !== step);
+      }
+      document.getElementById('gate-error').classList.add('hidden');
+    }
+
+    function setGateStatus(message) {
+      document.getElementById('gate-status').textContent = message;
+    }
+
+    async function initializeCloud() {
+      document.getElementById('gate-error').classList.add('hidden');
+      let config;
+      try {
+        config = JSON.parse(localStorage.getItem(SUPABASE_CONFIG_KEY) || 'null');
+      } catch {
+        localStorage.removeItem(SUPABASE_CONFIG_KEY);
+      }
+      if (!config?.url || !config?.anonKey) {
+        setGateStep('connection');
+        return;
+      }
+
+      try {
+        supabaseClient = createClient(config.url, config.anonKey);
+        const { data: { session }, error } = await supabaseClient.auth.getSession();
+        if (error) throw error;
+        await handleAuthSession(session);
+        supabaseClient.auth.onAuthStateChange((_event, nextSession) => {
+          setTimeout(() => {
+            handleAuthSession(nextSession).catch(showGateError);
+          }, 0);
+        });
+      } catch (error) {
+        showGateError(error);
+        setGateStep('connection');
+      }
+    }
+
+    async function handleAuthSession(session) {
+      const previousUser = currentUser;
+      currentUser = session?.user || null;
+      if (!currentUser) {
+        if (realtimeChannel) supabaseClient.removeChannel(realtimeChannel);
+        realtimeChannel = null;
+        clearInterval(reminderInterval);
+        reminderInterval = null;
+        calendarEvents = [];
+        sharedMedia = [];
+        virtualFlowers = [];
+        currentMembership = null;
+        currentCouple = null;
+        pairMembers = [];
+        document.getElementById('app-shell').classList.add('hidden');
+        document.getElementById('app-shell').classList.remove('flex');
+        document.getElementById('cloud-gate').classList.remove('hidden');
+        setGateStep('auth');
+        setGateStatus('Sign in or create an account to start your private shared scrapbook.');
+        return;
+      }
+      if (previousUser && previousUser.id !== currentUser.id) {
+        if (realtimeChannel) supabaseClient.removeChannel(realtimeChannel);
+        realtimeChannel = null;
+        clearInterval(reminderInterval);
+        reminderInterval = null;
+        currentMembership = null;
+        currentCouple = null;
+        pairMembers = [];
+        calendarEvents = [];
+        sharedMedia = [];
+        virtualFlowers = [];
+        document.getElementById('app-shell').classList.add('hidden');
+        document.getElementById('app-shell').classList.remove('flex');
+        document.getElementById('cloud-gate').classList.remove('hidden');
+      }
+      if (currentMembership && currentMembership.user_id === currentUser.id) return;
+
+      const { data: member, error: memberError } = await supabaseClient
+        .from('couple_members')
+        .select('couple_id,user_id,slot,nickname')
+        .eq('user_id', currentUser.id)
+        .maybeSingle();
+      if (memberError) throw memberError;
+      if (!member) {
+        currentMembership = null;
+        document.getElementById('cloud-gate').classList.remove('hidden');
+        setGateStep('pair');
+        setGateStatus(`Signed in as ${currentUser.email}. Create a shared space or join with an invite code.`);
+        return;
+      }
+      currentMembership = member;
+      const { data: couple, error: coupleError } = await supabaseClient
+        .from('couples')
+        .select('id,invite_code')
+        .eq('id', member.couple_id)
+        .single();
+      if (coupleError) throw coupleError;
+      currentCouple = couple;
+
+      const { data: members, error: membersError } = await supabaseClient
+        .from('couple_members')
+        .select('user_id,slot,nickname')
+        .eq('couple_id', couple.id)
+        .order('slot');
+      if (membersError) throw membersError;
+      pairMembers = members;
+
+      const { data: shared, error: dataError } = await supabaseClient
+        .from('couple_data')
+        .select('data')
+        .eq('couple_id', couple.id)
+        .maybeSingle();
+      if (dataError) throw dataError;
+      if (shared?.data) {
+        state = mergeSavedData(structuredClone(defaultData), shared.data);
+      }
+      applyPairNicknames();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (!shared) await writeSharedData();
+
+      await fetchCalendarEvents();
+      await Promise.all([fetchSharedMedia(), fetchVirtualFlowers()]);
+      renderAll();
+      document.getElementById('pair-identity').textContent =
+        `${currentMembership.nickname} · ${currentUser.email} · Invite code: ${currentCouple.invite_code}`;
+      document.getElementById('cloud-gate').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+      document.getElementById('app-shell').classList.add('flex');
+      setGateStatus('');
+      subscribeToPairChanges();
+      startReminderChecks();
+    }
+
+    function applyPairNicknames() {
+      state.points.p1Name = pairMembers.find(member => member.slot === 1)?.nickname || 'Person 1';
+      state.points.p2Name = pairMembers.find(member => member.slot === 2)?.nickname || 'Person 2';
+      document.querySelector('#event-for option[value="1"]').textContent = state.points.p1Name;
+      document.querySelector('#event-for option[value="2"]').textContent = state.points.p2Name;
+      document.querySelector('#flower-recipient option[value="1"]').textContent = state.points.p1Name;
+      document.querySelector('#flower-recipient option[value="2"]').textContent = state.points.p2Name;
+    }
+
+    async function writeSharedData() {
+      if (!supabaseClient || !currentCouple || !currentUser) return;
+      const { error } = await supabaseClient
+        .from('couple_data')
+        .upsert({
+          couple_id: currentCouple.id,
+          data: state,
+          updated_by: currentUser.id
+        }, { onConflict: 'couple_id' });
+      if (error) throw error;
+    }
+
+    function subscribeToPairChanges() {
+      if (realtimeChannel) supabaseClient.removeChannel(realtimeChannel);
+      realtimeChannel = supabaseClient.channel(`couple-${currentCouple.id}`)
+        .on('postgres_changes', {
+          event: '*',
+          schema: 'public',
+          table: 'couple_data',
+          filter: `couple_id=eq.${currentCouple.id}`
+        }, payload => {
+          if (!payload.new?.data) return;
+          state = mergeSavedData(structuredClone(defaultData), payload.new.data);
+          applyPairNicknames();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          renderAll();
+        })
+        .on('postgres_changes', {
+          event: '*',
+          schema: 'public',
+          table: 'calendar_events',
+          filter: `couple_id=eq.${currentCouple.id}`
+        }, () => fetchCalendarEvents().catch(error => showToast(`Calendar sync failed: ${error.message}`)))
+        .on('postgres_changes', {
+          event: '*',
+          schema: 'public',
+          table: 'shared_media',
+          filter: `couple_id=eq.${currentCouple.id}`
+        }, () => fetchSharedMedia().catch(error => showToast(`Moment sync failed: ${error.message}`)))
+        .on('postgres_changes', {
+          event: '*',
+          schema: 'public',
+          table: 'virtual_flowers',
+          filter: `couple_id=eq.${currentCouple.id}`
+        }, () => fetchVirtualFlowers().catch(error => showToast(`Flower sync failed: ${error.message}`)))
+        .on('postgres_changes', {
+          event: '*',
+          schema: 'public',
+          table: 'couple_members',
+          filter: `couple_id=eq.${currentCouple.id}`
+        }, () => refreshPairMembers().catch(error => showToast(`Nickname sync failed: ${error.message}`)))
+        .subscribe();
+    }
+
+    async function refreshPairMembers() {
+      const { data, error } = await supabaseClient
+        .from('couple_members')
+        .select('user_id,slot,nickname')
+        .eq('couple_id', currentCouple.id)
+        .order('slot');
+      if (error) throw error;
+      pairMembers = data;
+      currentMembership = pairMembers.find(member => member.user_id === currentUser.id);
+      applyPairNicknames();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderPoints();
+      document.getElementById('pair-identity').textContent =
+        `${currentMembership.nickname} · ${currentUser.email} · Invite code: ${currentCouple.invite_code}`;
+    }
+
+    function queueSharedSave() {
+      if (!currentCouple || !currentUser) return;
+      clearTimeout(sharedSaveTimer);
+      sharedSaveTimer = setTimeout(() => {
+        writeSharedData().catch(error => showToast(`Sync failed: ${error.message}`));
+      }, 300);
+    }
 
 
     function saveData() {
@@ -277,6 +594,7 @@ const STORAGE_KEY = 'cozy_scrapbook_v1';
       }
 
       updateHomeStats();
+      queueSharedSave();
 
     }
 
@@ -291,7 +609,7 @@ const STORAGE_KEY = 'cozy_scrapbook_v1';
 
       renderAll();
 
-      showToast('Scrapbook reset to starter samples!');
+      showToast('Scrapbook content cleared. Calendar plans were kept.');
 
     }
 
@@ -450,14 +768,11 @@ const STORAGE_KEY = 'cozy_scrapbook_v1';
     function escapeHtml(str) {
 
       return String(str)
-
         .replace(/&/g, '&amp;')
-
         .replace(/</g, '&lt;')
-
         .replace(/>/g, '&gt;')
-
-        .replace(/"/g, '&quot;');
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
 
     }
 
@@ -505,6 +820,598 @@ const STORAGE_KEY = 'cozy_scrapbook_v1';
       });
     });
 
+    function toLocalDateTimeInput(date) {
+      return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+    }
+
+    async function fetchCalendarEvents() {
+      if (!currentCouple) return;
+      const { data, error } = await supabaseClient
+        .from('calendar_events')
+        .select('id,title,details,starts_at,reminder_minutes,with_person,created_by')
+        .eq('couple_id', currentCouple.id)
+        .order('starts_at');
+      if (error) throw error;
+      calendarEvents = data;
+      renderCalendar();
+      checkScheduledReminders();
+    }
+
+    async function fetchSharedMedia() {
+      if (!currentCouple) return;
+      const { data: rows, error } = await supabaseClient
+        .from('shared_media')
+        .select('id,couple_id,uploaded_by,storage_path,media_type,file_name,mime_type,file_size_bytes,caption,visibility,created_at')
+        .eq('couple_id', currentCouple.id)
+        .order('created_at', { ascending: false });
+      if (error) throw error;
+      if (!rows.length) {
+        sharedMedia = [];
+        renderCreativeCorner();
+        return;
+      }
+      const { data: urls, error: urlError } = await supabaseClient.storage
+        .from('pair-moments')
+        .createSignedUrls(rows.map(row => row.storage_path), 3600);
+      if (urlError) throw urlError;
+      const urlsByPath = new Map(urls.map(item => [item.path, item.signedUrl]));
+      sharedMedia = rows.map(row => {
+        const signedUrl = urlsByPath.get(row.storage_path);
+        if (!signedUrl) throw new Error(`Could not create a secure link for ${row.file_name}.`);
+        return { ...row, signedUrl };
+      });
+      renderCreativeCorner();
+    }
+
+    async function fetchVirtualFlowers() {
+      if (!currentCouple) return;
+      const { data, error } = await supabaseClient
+        .from('virtual_flowers')
+        .select('id,created_by,flower_emoji,recipient,message,created_at')
+        .eq('couple_id', currentCouple.id)
+        .order('created_at', { ascending: false });
+      if (error) throw error;
+      virtualFlowers = data;
+      renderCreativeCorner();
+    }
+
+    function renderMomentCard(moment, random = false) {
+      const mediaElement = moment.media_type === 'video'
+        ? `<video src="${escapeHtml(moment.signedUrl)}" controls preload="metadata" class="w-full max-h-72 rounded-xl bg-charcoal object-contain"></video>`
+        : `<img src="${escapeHtml(moment.signedUrl)}" alt="${moment.media_type === 'drawing' ? 'Saved drawing' : 'Shared photo'}" loading="lazy" class="w-full max-h-72 rounded-xl bg-white object-contain">`;
+      const owner = pairMembers.find(member => member.user_id === moment.uploaded_by);
+      const visibility = moment.visibility === 'private' ? 'Private' : 'Shared';
+      const removeButton = moment.uploaded_by === currentUser?.id
+        ? `<button type="button" data-delete-moment="${escapeHtml(moment.id)}" class="text-xs font-bold text-charcoal/60 hover:text-charcoal">Remove</button>`
+        : '';
+      return `<article class="rounded-2xl border border-lavender/60 bg-cream p-3 space-y-2">
+        ${mediaElement}
+        ${moment.caption ? `<p class="text-sm whitespace-pre-wrap">${escapeHtml(moment.caption)}</p>` : ''}
+        <div class="flex items-center justify-between gap-2 text-xs text-charcoal/60">
+          <span>${escapeHtml(visibility)} · ${escapeHtml(owner?.nickname || 'You')} · ${escapeHtml(new Date(moment.created_at).toLocaleDateString())}</span>
+          ${random ? '' : removeButton}
+        </div>
+      </article>`;
+    }
+
+    function renderCreativeCorner() {
+      const gallery = document.getElementById('shared-gallery');
+      const flowers = document.getElementById('flower-feed');
+      if (!gallery || !flowers) return;
+      gallery.innerHTML = sharedMedia.length
+        ? sharedMedia.map(moment => renderMomentCard(moment)).join('')
+        : '<p class="sm:col-span-2 lg:col-span-3 text-center text-sm text-charcoal/60 py-5">Your saved drawings and moments will show up here.</p>';
+      flowers.innerHTML = virtualFlowers.length
+        ? virtualFlowers.map(flower => {
+          const sender = pairMembers.find(member => member.user_id === flower.created_by);
+          const recipient = flower.recipient === '1' ? state.points.p1Name
+            : flower.recipient === '2' ? state.points.p2Name : 'Both of you';
+          return `<article class="rounded-2xl bg-cream border border-blush/60 p-4 flex gap-3 items-start">
+            <span class="text-3xl" aria-hidden="true">${escapeHtml(flower.flower_emoji)}</span>
+            <div class="min-w-0">
+              <p class="font-bold">${escapeHtml(sender?.nickname || 'Someone')} sent flowers to ${escapeHtml(recipient)}</p>
+              ${flower.message ? `<p class="text-sm text-charcoal/75 mt-1 whitespace-pre-wrap">${escapeHtml(flower.message)}</p>` : ''}
+              <p class="text-xs text-charcoal/55 mt-2">${escapeHtml(new Date(flower.created_at).toLocaleString())}</p>
+            </div>
+          </article>`;
+        }).join('')
+        : '<p class="sm:col-span-2 text-center text-sm text-charcoal/60 py-4">Your first virtual bouquet is waiting to be sent.</p>';
+    }
+
+    async function uploadMedia(file, mediaType, caption, visibility) {
+      if (!currentCouple || !currentUser) throw new Error('Sign in and join your shared space before saving moments.');
+      const maxSize = 50 * 1024 * 1024;
+      const allowedTypes = new Set(['image/png', 'image/jpeg', 'image/gif', 'image/webp', 'video/mp4', 'video/webm']);
+      if (!file || !allowedTypes.has(file.type)) throw new Error('Choose a PNG, JPEG, GIF, WebP, MP4, or WebM file.');
+      if (file.size < 1 || file.size > maxSize) throw new Error('Each file must be 50 MB or less.');
+      if ((mediaType === 'drawing' && file.type !== 'image/png')
+        || (mediaType === 'image' && !file.type.startsWith('image/'))
+        || (mediaType === 'video' && !file.type.startsWith('video/'))) {
+        throw new Error('The selected file does not match its media type.');
+      }
+      const extensionByType = {
+        'image/png': 'png', 'image/jpeg': 'jpg', 'image/gif': 'gif',
+        'image/webp': 'webp', 'video/mp4': 'mp4', 'video/webm': 'webm'
+      };
+      const path = `${currentCouple.id}/${currentUser.id}/${crypto.randomUUID()}.${extensionByType[file.type]}`;
+      const { error: uploadError } = await supabaseClient.storage
+        .from('pair-moments')
+        .upload(path, file, { contentType: file.type, upsert: false });
+      if (uploadError) throw uploadError;
+
+      const { error: metadataError } = await supabaseClient.from('shared_media').insert({
+        couple_id: currentCouple.id,
+        uploaded_by: currentUser.id,
+        storage_path: path,
+        media_type: mediaType,
+        file_name: file.name.slice(0, 160) || `moment.${extensionByType[file.type]}`,
+        mime_type: file.type,
+        file_size_bytes: file.size,
+        caption: caption.trim(),
+        visibility
+      });
+      if (metadataError) {
+        const { error: cleanupError } = await supabaseClient.storage.from('pair-moments').remove([path]);
+        if (cleanupError) {
+          throw new Error(`${metadataError.message} The uploaded file could not be cleaned up: ${cleanupError.message}`);
+        }
+        throw metadataError;
+      }
+      await fetchSharedMedia();
+    }
+
+    async function saveDrawing(event) {
+      event.preventDefault();
+      const canvas = document.getElementById('draw-canvas');
+      const blob = await new Promise((resolve, reject) => {
+        canvas.toBlob(file => file ? resolve(file) : reject(new Error('Could not export the drawing.')), 'image/png');
+      });
+      await uploadMedia(
+        new File([blob], `drawing-${Date.now()}.png`, { type: 'image/png' }),
+        'drawing',
+        document.getElementById('drawing-caption').value,
+        document.getElementById('drawing-visibility').value
+      );
+      clearDrawing();
+      document.getElementById('drawing-caption').value = '';
+      showToast('Drawing saved.');
+    }
+
+    async function saveUploadedMedia(event) {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const file = document.getElementById('media-file').files[0];
+      const submitButton = form.querySelector('[type="submit"]');
+      if (!file) {
+        showToast('Choose a photo or video first.');
+        return;
+      }
+      submitButton.disabled = true;
+      try {
+        const mediaType = file.type.startsWith('video/') ? 'video' : 'image';
+        await uploadMedia(
+          file,
+          mediaType,
+          document.getElementById('media-caption').value,
+          document.getElementById('media-visibility').value
+        );
+        form.reset();
+        showToast('Your moment was uploaded.');
+      } finally {
+        submitButton.disabled = false;
+      }
+    }
+
+    async function deleteMoment(id) {
+      const moment = sharedMedia.find(item => item.id === id);
+      if (!moment || moment.uploaded_by !== currentUser?.id) return;
+      const { error: storageError } = await supabaseClient.storage
+        .from('pair-moments')
+        .remove([moment.storage_path]);
+      if (storageError) throw storageError;
+      const { error: metadataError } = await supabaseClient
+        .from('shared_media')
+        .delete()
+        .eq('id', id)
+        .eq('couple_id', currentCouple.id);
+      if (metadataError) throw metadataError;
+      await fetchSharedMedia();
+      showToast('Moment removed.');
+    }
+
+    async function sendVirtualFlowers(event) {
+      event.preventDefault();
+      if (!currentCouple || !currentUser) throw new Error('Sign in and join your shared space before sending flowers.');
+      const { error } = await supabaseClient.from('virtual_flowers').insert({
+        couple_id: currentCouple.id,
+        created_by: currentUser.id,
+        flower_emoji: document.getElementById('flower-type').value,
+        recipient: document.getElementById('flower-recipient').value,
+        message: document.getElementById('flower-message').value.trim()
+      });
+      if (error) throw error;
+      document.getElementById('flower-message').value = '';
+      await fetchVirtualFlowers();
+      showToast('A little bouquet was sent.');
+    }
+
+    function showRandomSharedMoment() {
+      const view = document.getElementById('random-moment-view');
+      const choices = sharedMedia.filter(moment => moment.visibility === 'shared');
+      if (!choices.length) {
+        view.innerHTML = '<p class="text-sm text-charcoal/65">Add a shared photo, video, or drawing first and we’ll pick one for you.</p>';
+        view.classList.remove('hidden');
+        return;
+      }
+      const moment = choices[Math.floor(Math.random() * choices.length)];
+      view.innerHTML = renderMomentCard(moment, true);
+      view.classList.remove('hidden');
+    }
+
+    function clearDrawing() {
+      const canvas = document.getElementById('draw-canvas');
+      const context = canvas.getContext('2d');
+      context.fillStyle = '#ffffff';
+      context.fillRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function bindDrawingCanvas() {
+      const canvas = document.getElementById('draw-canvas');
+      const context = canvas.getContext('2d');
+      clearDrawing();
+      context.lineCap = 'round';
+      context.lineJoin = 'round';
+      let drawing = false;
+      const point = event => {
+        const bounds = canvas.getBoundingClientRect();
+        return {
+          x: (event.clientX - bounds.left) * canvas.width / bounds.width,
+          y: (event.clientY - bounds.top) * canvas.height / bounds.height
+        };
+      };
+      canvas.addEventListener('pointerdown', event => {
+        drawing = true;
+        canvas.setPointerCapture(event.pointerId);
+        const position = point(event);
+        context.beginPath();
+        context.moveTo(position.x, position.y);
+      });
+      canvas.addEventListener('pointermove', event => {
+        if (!drawing) return;
+        const position = point(event);
+        context.strokeStyle = document.getElementById('draw-color').value;
+        context.lineWidth = Number(document.getElementById('draw-size').value) * canvas.width / canvas.getBoundingClientRect().width;
+        context.lineTo(position.x, position.y);
+        context.stroke();
+      });
+      const stopDrawing = () => { drawing = false; };
+      canvas.addEventListener('pointerup', stopDrawing);
+      canvas.addEventListener('pointercancel', stopDrawing);
+      document.getElementById('clear-drawing').addEventListener('click', clearDrawing);
+      document.getElementById('drawing-form').addEventListener('submit', event => {
+        saveDrawing(event).catch(error => showToast(`Could not save drawing: ${error.message}`));
+      });
+      document.getElementById('media-upload-form').addEventListener('submit', event => {
+        saveUploadedMedia(event).catch(error => showToast(`Could not upload moment: ${error.message}`));
+      });
+      document.getElementById('flower-form').addEventListener('submit', event => {
+        sendVirtualFlowers(event).catch(error => showToast(`Could not send flowers: ${error.message}`));
+      });
+      document.getElementById('shared-gallery').addEventListener('click', event => {
+        const button = event.target.closest('[data-delete-moment]');
+        if (button) deleteMoment(button.dataset.deleteMoment).catch(error => showToast(`Could not remove moment: ${error.message}`));
+      });
+      document.getElementById('random-moment').addEventListener('click', showRandomSharedMoment);
+    }
+
+    function renderCalendar() {
+      const monthLabel = new Intl.DateTimeFormat(undefined, { month: 'long', year: 'numeric' }).format(calendarCursor);
+      document.getElementById('calendar-month').textContent = monthLabel;
+      const list = document.getElementById('calendar-events');
+      const visible = calendarEvents.filter(event => {
+        const start = new Date(event.starts_at);
+        return start.getFullYear() === calendarCursor.getFullYear() && start.getMonth() === calendarCursor.getMonth();
+      });
+      if (!visible.length) {
+        list.innerHTML = '<p class="text-center text-charcoal/60 py-8">Nothing scheduled this month yet. Add a plan below.</p>';
+        return;
+      }
+      list.innerHTML = visible.map(event => {
+        const start = new Date(event.starts_at);
+        const when = new Intl.DateTimeFormat(undefined, {
+          weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'
+        }).format(start);
+        const who = event.with_person === '1' ? state.points.p1Name
+          : event.with_person === '2' ? state.points.p2Name : 'Both of you';
+        const reminder = Number(event.reminder_minutes) > 0
+          ? `Reminder ${Number(event.reminder_minutes) >= 60
+            ? `${Number(event.reminder_minutes) / 60}h`
+            : `${event.reminder_minutes}m`} before`
+          : 'No reminder';
+        return `<article class="rounded-2xl border border-lavender/60 bg-cream p-4 flex items-start justify-between gap-4">
+          <div class="min-w-0">
+            <p class="text-xs font-bold uppercase tracking-wide text-forest">${escapeHtml(when)} · ${escapeHtml(who)}</p>
+            <h3 class="font-bold text-charcoal mt-1">${escapeHtml(event.title)}</h3>
+            ${event.details ? `<p class="text-sm text-charcoal/70 mt-1 whitespace-pre-wrap">${escapeHtml(event.details)}</p>` : ''}
+            <p class="text-xs text-charcoal/60 mt-2">${escapeHtml(reminder)}</p>
+          </div>
+          <button type="button" data-delete-event="${escapeHtml(event.id)}" aria-label="Delete ${escapeHtml(event.title)}" class="text-sm font-bold text-charcoal/55 hover:text-charcoal">Remove</button>
+        </article>`;
+      }).join('');
+    }
+
+    async function removeCalendarEvent(id) {
+      const { error } = await supabaseClient
+        .from('calendar_events')
+        .delete()
+        .eq('id', id)
+        .eq('couple_id', currentCouple.id);
+      if (error) throw error;
+      await fetchCalendarEvents();
+      showToast('Calendar plan removed.');
+    }
+
+    function checkScheduledReminders() {
+      const canNotify = 'Notification' in window && Notification.permission === 'granted';
+      const now = Date.now();
+      for (const event of calendarEvents) {
+        const minutes = Number(event.reminder_minutes);
+        if (!minutes) continue;
+        const start = Date.parse(event.starts_at);
+        const reminderAt = start - minutes * 60000;
+        if (now < reminderAt || now >= start || remindersShown.has(event.id)) continue;
+        remindersShown.add(event.id);
+        const who = event.with_person === '1' ? state.points.p1Name
+          : event.with_person === '2' ? state.points.p2Name : 'Both of you';
+        const body = `${who} · ${new Date(start).toLocaleString()}`;
+        if (canNotify) {
+          const notification = new Notification(`Coming up: ${event.title}`, { body });
+          notification.onclick = () => window.focus();
+        } else {
+          showToast(`Reminder: ${event.title} · ${body}`);
+        }
+      }
+    }
+
+    function startReminderChecks() {
+      checkScheduledReminders();
+      clearInterval(reminderInterval);
+      reminderInterval = setInterval(checkScheduledReminders, 15000);
+    }
+
+    function renderDateIdeas() {
+      const list = document.getElementById('custom-date-ideas');
+      if (!state.dateIdeas.length) {
+        list.innerHTML = '<li class="sm:col-span-2 text-center text-sm text-charcoal/60 py-4">Your saved ideas will show up here.</li>';
+        return;
+      }
+      list.innerHTML = state.dateIdeas.map(idea => `<li class="flex items-center justify-between gap-3 bg-softwhite border border-sage/50 rounded-2xl p-4 text-sm">
+        <span>${escapeHtml(idea.text)}</span>
+        <button type="button" data-remove-idea="${escapeHtml(idea.id)}" aria-label="Remove idea ${escapeHtml(idea.text)}" class="font-bold text-charcoal/55 hover:text-charcoal">×</button>
+      </li>`).join('');
+    }
+
+    function pickDateIdea() {
+      const ideas = [...DATE_IDEAS, ...state.dateIdeas.map(idea => idea.text)];
+      selectedDateIdea = ideas[Math.floor(Math.random() * ideas.length)];
+      document.getElementById('date-idea-text').textContent = selectedDateIdea;
+      document.getElementById('schedule-date-idea').disabled = false;
+    }
+
+    async function saveCalendarPlan(event) {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const startsAt = new Date(form.elements.startsAt.value);
+      if (Number.isNaN(startsAt.getTime())) {
+        showToast('Choose a valid date and time.');
+        return;
+      }
+      const { error } = await supabaseClient.from('calendar_events').insert({
+        couple_id: currentCouple.id,
+        created_by: currentUser.id,
+        title: form.elements.title.value.trim(),
+        details: form.elements.details.value.trim(),
+        starts_at: startsAt.toISOString(),
+        reminder_minutes: Number(form.elements.reminderMinutes.value),
+        with_person: form.elements.withPerson.value
+      });
+      if (error) throw error;
+      form.reset();
+      form.elements.startsAt.value = toLocalDateTimeInput(new Date(Date.now() + 60 * 60 * 1000));
+      form.elements.reminderMinutes.value = '15';
+      await fetchCalendarEvents();
+      showToast('Shared calendar plan saved.');
+    }
+
+    async function saveCustomDateIdea(event) {
+      event.preventDefault();
+      const input = document.getElementById('custom-date-idea');
+      const text = input.value.trim();
+      if (!text) return;
+      state.dateIdeas.push({ id: crypto.randomUUID(), text });
+      input.value = '';
+      saveData();
+      renderDateIdeas();
+      showToast('Date idea saved for both of you.');
+    }
+
+    function scheduleSelectedDateIdea() {
+      if (!selectedDateIdea) return;
+      document.getElementById('event-title').value = selectedDateIdea;
+      document.getElementById('event-start').value =
+        toLocalDateTimeInput(new Date(Date.now() + 24 * 60 * 60 * 1000));
+      switchTab('calendar');
+      document.getElementById('event-title').focus();
+    }
+
+    function bindSharedFeatures() {
+      document.getElementById('calendar-prev').addEventListener('click', () => {
+        calendarCursor = new Date(calendarCursor.getFullYear(), calendarCursor.getMonth() - 1, 1);
+        renderCalendar();
+      });
+      document.getElementById('calendar-next').addEventListener('click', () => {
+        calendarCursor = new Date(calendarCursor.getFullYear(), calendarCursor.getMonth() + 1, 1);
+        renderCalendar();
+      });
+      document.getElementById('calendar-events').addEventListener('click', event => {
+        const button = event.target.closest('[data-delete-event]');
+        if (button) removeCalendarEvent(button.dataset.deleteEvent).catch(error => showToast(`Could not remove plan: ${error.message}`));
+      });
+      document.getElementById('event-form').addEventListener('submit', event => {
+        saveCalendarPlan(event).catch(error => showToast(`Could not save plan: ${error.message}`));
+      });
+      document.getElementById('notification-permission').addEventListener('click', async () => {
+        if (!('Notification' in window)) {
+          showToast('This browser does not support notifications.');
+          return;
+        }
+        const permission = await Notification.requestPermission();
+        showToast(permission === 'granted' ? 'Browser reminders enabled while this page is open.' : 'Notification permission was not granted.');
+        checkScheduledReminders();
+      });
+      document.getElementById('pick-date-idea').addEventListener('click', pickDateIdea);
+      document.getElementById('schedule-date-idea').addEventListener('click', scheduleSelectedDateIdea);
+      document.getElementById('date-idea-form').addEventListener('submit', event => {
+        saveCustomDateIdea(event).catch(error => showToast(`Could not save idea: ${error.message}`));
+      });
+      document.getElementById('custom-date-ideas').addEventListener('click', event => {
+        const button = event.target.closest('[data-remove-idea]');
+        if (!button) return;
+        state.dateIdeas = state.dateIdeas.filter(idea => idea.id !== button.dataset.removeIdea);
+        saveData();
+        renderDateIdeas();
+      });
+      document.getElementById('event-start').value =
+        toLocalDateTimeInput(new Date(Date.now() + 60 * 60 * 1000));
+    }
+
+    async function handleConnectionSubmit(event) {
+      event.preventDefault();
+      document.getElementById('gate-error').classList.add('hidden');
+      const url = document.getElementById('supabase-url').value.trim().replace(/\/+$/, '');
+      const anonKey = document.getElementById('supabase-anon-key').value.trim();
+      try {
+        const parsed = new URL(url);
+        if (parsed.protocol !== 'https:' || !parsed.hostname.endsWith('.supabase.co')) {
+          throw new Error('Enter the HTTPS project URL shown in Supabase.');
+        }
+        if (anonKey.startsWith('sb_secret_') || anonKey.includes('service_role')) {
+          throw new Error('Use the publishable/anon key, never a secret or service-role key.');
+        }
+        localStorage.setItem(SUPABASE_CONFIG_KEY, JSON.stringify({ url, anonKey }));
+        await initializeCloud();
+      } catch (error) {
+        showGateError(error);
+      }
+    }
+
+    async function handleSignUp(event) {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const { error } = await supabaseClient.auth.signUp({
+        email: form.elements.email.value.trim(),
+        password: form.elements.password.value,
+        options: { emailRedirectTo: new URL('./', window.location.href).href }
+      });
+      if (error) throw error;
+      setGateStatus('Account created. If email confirmation is enabled in Supabase, confirm your address, then sign in.');
+    }
+
+    async function handleSignIn(event) {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const { error } = await supabaseClient.auth.signInWithPassword({
+        email: form.elements.email.value.trim(),
+        password: form.elements.password.value
+      });
+      if (error) throw error;
+    }
+
+    async function createSharedSpace(event) {
+      event.preventDefault();
+      const nickname = document.getElementById('create-nickname').value.trim();
+      const { error } = await supabaseClient.rpc('create_couple', { p_nickname: nickname });
+      if (error) throw error;
+      await handleAuthSession({ user: currentUser });
+    }
+
+    async function joinSharedSpace(event) {
+      event.preventDefault();
+      const nickname = document.getElementById('join-nickname').value.trim();
+      const inviteCode = document.getElementById('invite-code').value.trim().toUpperCase();
+      const { error } = await supabaseClient.rpc('join_couple', {
+        p_invite_code: inviteCode,
+        p_nickname: nickname
+      });
+      if (error) throw error;
+      await handleAuthSession({ user: currentUser });
+    }
+
+    async function signOut() {
+      const { error } = await supabaseClient.auth.signOut();
+      if (error) throw error;
+    }
+
+    async function changeSupabaseProject() {
+      if (supabaseClient) {
+        const { error } = await supabaseClient.auth.signOut();
+        if (error) throw error;
+      }
+      localStorage.removeItem(SUPABASE_CONFIG_KEY);
+      window.location.reload();
+    }
+
+    async function updateNickname(slot, value) {
+      if (!currentMembership || currentMembership.slot !== slot) return;
+      const nickname = value.trim().slice(0, 32) || `Person ${slot}`;
+      const { error } = await supabaseClient
+        .from('couple_members')
+        .update({ nickname })
+        .eq('couple_id', currentCouple.id)
+        .eq('user_id', currentUser.id);
+      if (error) throw error;
+      await refreshPairMembers();
+      saveData();
+      showToast('Your nickname was updated for both of you.');
+    }
+
+    function bindCloudControls() {
+      document.getElementById('connection-form').addEventListener('submit', event => {
+        handleConnectionSubmit(event).catch(showGateError);
+      });
+      document.getElementById('signup-form').addEventListener('submit', event => {
+        handleSignUp(event).catch(showGateError);
+      });
+      document.getElementById('signin-form').addEventListener('submit', event => {
+        handleSignIn(event).catch(showGateError);
+      });
+      document.getElementById('create-couple-form').addEventListener('submit', event => {
+        createSharedSpace(event).catch(showGateError);
+      });
+      document.getElementById('join-couple-form').addEventListener('submit', event => {
+        joinSharedSpace(event).catch(showGateError);
+      });
+      for (const id of ['signout-button', 'gate-signout-button']) {
+        document.getElementById(id).addEventListener('click', () => signOut().catch(showGateError));
+      }
+      document.getElementById('change-project-button').addEventListener('click', () => {
+        changeSupabaseProject().catch(showGateError);
+      });
+      document.getElementById('copy-invite-button').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(currentCouple.invite_code);
+          showToast('Invite code copied.');
+        } catch {
+          showToast(`Share this invite code: ${currentCouple.invite_code}`);
+        }
+      });
+      document.getElementById('p1-name').addEventListener('change', event => {
+        updateNickname(1, event.target.value).catch(error => showToast(`Could not update nickname: ${error.message}`));
+      });
+      document.getElementById('p2-name').addEventListener('change', event => {
+        updateNickname(2, event.target.value).catch(error => showToast(`Could not update nickname: ${error.message}`));
+      });
+    }
 
 
 
@@ -518,13 +1425,14 @@ const STORAGE_KEY = 'cozy_scrapbook_v1';
 
       const h = state.highlight;
 
-      document.getElementById('highlight-month-badge').textContent = h.month;
+      document.getElementById('highlight-month-badge').textContent =
+        h.month || new Intl.DateTimeFormat(undefined, { month: 'long', year: 'numeric' }).format(new Date());
 
-      document.getElementById('highlight-title').textContent = h.title;
+      document.getElementById('highlight-title').textContent = h.title || 'Add your first favorite moment';
 
-      document.getElementById('highlight-quote').textContent = h.quote;
+      document.getElementById('highlight-quote').textContent = h.quote || 'Your shared story starts whenever you are ready.';
 
-      document.getElementById('highlight-note').textContent = h.note;
+      document.getElementById('highlight-note').textContent = h.note || '';
 
 
 
@@ -533,7 +1441,8 @@ const STORAGE_KEY = 'cozy_scrapbook_v1';
 
       if (h.image) {
 
-        wrap.innerHTML = `<img src="${escapeHtml(h.image)}" alt="Highlight" class="w-full h-full object-cover rounded-xl" onerror="this.style.display='none'" />`;
+        wrap.innerHTML = `<img src="${escapeHtml(h.image)}" alt="Highlight" class="w-full h-full object-cover rounded-xl" />`;
+        wrap.querySelector('img').addEventListener('error', event => event.currentTarget.remove());
 
       } else {
 
@@ -571,6 +1480,9 @@ const STORAGE_KEY = 'cozy_scrapbook_v1';
         </div>
 
       `).join('');
+      if (!state.archive.length) {
+        archiveEl.innerHTML = '<p class="col-span-full text-sm text-charcoal/60">Your past highlights will appear here.</p>';
+      }
 
     }
 
@@ -770,8 +1682,9 @@ const STORAGE_KEY = 'cozy_scrapbook_v1';
         <article class="polaroid bg-white p-4 pb-6 rounded-2xl shadow-polaroid border border-peach/30 transition duration-300 flex flex-col relative">
 
           <button
-
-            onclick="deleteMemory('${mem.id}')"
+            type="button"
+            data-delete-memory="${escapeHtml(mem.id)}"
+            aria-label="Remove memory: ${escapeHtml(mem.title)}"
 
             class="absolute top-2 right-2 w-7 h-7 rounded-full bg-cream/90 hover:bg-blush/60 text-xs font-bold text-charcoal/60 flex items-center justify-center"
 
@@ -786,7 +1699,7 @@ const STORAGE_KEY = 'cozy_scrapbook_v1';
 
             ${mem.image
 
-              ? `<img src="${escapeHtml(mem.image)}" alt="${escapeHtml(mem.title)}" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<span class=text-5xl>${escapeHtml(mem.emoji || '📸')}</span>'" />`
+              ? `<img src="${escapeHtml(mem.image)}" data-fallback-emoji="${escapeHtml(mem.emoji || '📸')}" alt="${escapeHtml(mem.title)}" class="w-full h-full object-cover" />`
 
               : `<span class="text-6xl">${escapeHtml(mem.emoji || '📸')}</span>`
 
@@ -806,8 +1719,21 @@ const STORAGE_KEY = 'cozy_scrapbook_v1';
         </article>
 
       `).join('');
+      grid.querySelectorAll('img[data-fallback-emoji]').forEach(image => {
+        image.addEventListener('error', event => {
+          const fallback = document.createElement('span');
+          fallback.className = 'text-6xl';
+          fallback.textContent = event.currentTarget.dataset.fallbackEmoji;
+          event.currentTarget.replaceWith(fallback);
+        });
+      });
 
     }
+
+    document.getElementById('timeline-grid').addEventListener('click', event => {
+      const button = event.target.closest('[data-delete-memory]');
+      if (button) deleteMemory(button.dataset.deleteMemory);
+    });
 
 
 
@@ -897,6 +1823,9 @@ const STORAGE_KEY = 'cozy_scrapbook_v1';
           <span class="text-xs font-bold uppercase tracking-wider text-charcoal/60 bg-white/60 px-3 py-1 rounded-full">Open letter</span>
         </button>
       `).join('');
+      if (!state.letters.length) {
+        grid.innerHTML = '<p class="col-span-full text-center text-charcoal/60 py-8">No letters yet. Write one for a future moment.</p>';
+      }
     }
 
     document.getElementById('letters-grid').addEventListener('click', event => {
@@ -933,7 +1862,7 @@ const STORAGE_KEY = 'cozy_scrapbook_v1';
 
           <div class="flex items-center justify-between pt-1">
 
-            <button onclick="deleteLetter('${letter.id}')" class="text-xs font-bold text-charcoal/45 hover:text-charcoal">Delete letter</button>
+            <button type="button" data-delete-letter="${escapeHtml(letter.id)}" class="text-xs font-bold text-charcoal/45 hover:text-charcoal">Delete letter</button>
 
             <button onclick="closeModal()" class="bg-blush hover:bg-blush/80 px-5 py-2 rounded-full text-sm font-bold">Close Envelope</button>
 
@@ -944,6 +1873,13 @@ const STORAGE_KEY = 'cozy_scrapbook_v1';
       `);
 
     }
+
+    document.getElementById('modal-content').addEventListener('click', event => {
+      const button = event.target.closest('[data-delete-letter]');
+      if (button) deleteLetter(button.dataset.deleteLetter);
+      const jarButton = event.target.closest('[data-delete-jar-note]');
+      if (jarButton) deleteJarNote(jarButton.dataset.deleteJarNote);
+    });
 
 
 
@@ -1052,7 +1988,7 @@ const STORAGE_KEY = 'cozy_scrapbook_v1';
 
                 }
 
-                <button onclick="deleteDiary('${entry.id}')" class="text-xs font-bold text-charcoal/40 hover:text-charcoal px-1" title="Delete">✕</button>
+                <button type="button" data-delete-diary="${escapeHtml(entry.id)}" aria-label="Delete diary entry" class="text-xs font-bold text-charcoal/40 hover:text-charcoal px-1" title="Delete">✕</button>
 
               </div>
 
@@ -1073,6 +2009,11 @@ const STORAGE_KEY = 'cozy_scrapbook_v1';
       }).join('');
 
     }
+
+    document.getElementById('diary-list').addEventListener('click', event => {
+      const button = event.target.closest('[data-delete-diary]');
+      if (button) deleteDiary(button.dataset.deleteDiary);
+    });
 
 
 
@@ -1169,7 +2110,7 @@ const STORAGE_KEY = 'cozy_scrapbook_v1';
 
           <button
 
-            onclick="openJarNoteModal('${n.id}')"
+            data-open-jar-note="${escapeHtml(n.id)}"
 
             style="--rot: ${rot}deg; animation-delay: ${delay}s;"
 
@@ -1188,6 +2129,11 @@ const STORAGE_KEY = 'cozy_scrapbook_v1';
       }).join('');
 
     }
+
+    document.getElementById('jar-visual-notes').addEventListener('click', event => {
+      const button = event.target.closest('[data-open-jar-note]');
+      if (button) openJarNoteModal(button.dataset.openJarNote);
+    });
 
 
 
@@ -1239,7 +2185,7 @@ const STORAGE_KEY = 'cozy_scrapbook_v1';
 
           <div class="flex items-center justify-between pt-2">
 
-            <button onclick="deleteJarNote('${note.id}')" class="text-xs font-bold text-charcoal/45 hover:text-charcoal">Remove note</button>
+            <button type="button" data-delete-jar-note="${escapeHtml(note.id)}" class="text-xs font-bold text-charcoal/45 hover:text-charcoal">Remove note</button>
 
             <button onclick="closeModal()" class="bg-charcoal text-cream px-5 py-2 rounded-full text-sm font-bold">Put Back in Jar</button>
 
@@ -1311,8 +2257,10 @@ const STORAGE_KEY = 'cozy_scrapbook_v1';
       const p = state.points;
 
       document.getElementById('p1-name').value = p.p1Name;
+      document.getElementById('p1-name').disabled = !currentMembership || currentMembership.slot !== 1;
 
       document.getElementById('p2-name').value = p.p2Name;
+      document.getElementById('p2-name').disabled = !currentMembership || currentMembership.slot !== 2;
 
       document.getElementById('p1-score').textContent = p.p1Score;
 
@@ -1436,29 +2384,6 @@ const STORAGE_KEY = 'cozy_scrapbook_v1';
 
 
 
-    document.getElementById('p1-name').addEventListener('change', e => {
-
-      state.points.p1Name = e.target.value.trim() || 'Player 1';
-
-      saveData();
-
-      renderPoints();
-
-    });
-
-    document.getElementById('p2-name').addEventListener('change', e => {
-
-      state.points.p2Name = e.target.value.trim() || 'Player 2';
-
-      saveData();
-
-      renderPoints();
-
-    });
-
-
-
-
     // Initial Render
 
     function renderAll() {
@@ -1474,6 +2399,9 @@ const STORAGE_KEY = 'cozy_scrapbook_v1';
       renderJar();
 
       renderPoints();
+      renderDateIdeas();
+      renderCalendar();
+      renderCreativeCorner();
 
       updateHomeStats();
 
@@ -1490,11 +2418,36 @@ const STORAGE_KEY = 'cozy_scrapbook_v1';
 
       document.getElementById('diary-date').value = today;
 
-      renderAll();
+      bindCloudControls();
+      bindSharedFeatures();
+      bindDrawingCanvas();
+      initializeCloud().catch(showGateError);
 
       const initialTab = location.hash.slice(1);
       if ([...document.querySelectorAll('.tab-btn')].some(btn => btn.dataset.tab === initialTab)) {
         switchTab(initialTab);
       }
 
+    });
+
+    Object.assign(window, {
+      openConfirmModal,
+      resetAllData,
+      openEditHighlightModal,
+      switchTab,
+      toggleEl,
+      pullRandomJarNote,
+      resetScores,
+      updateScore,
+      closeModal,
+      executeConfirm,
+      saveHighlight,
+      deleteMemory,
+      openLetterModal,
+      deleteLetter,
+      deleteDiary,
+      openJarNoteModal,
+      deleteJarNote,
+      addListItem,
+      removeListItem
     });

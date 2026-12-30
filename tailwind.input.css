@@ -6,13 +6,12 @@
 
     body {
 
-      background-color: #FFF9F2;
-
-      color: #3A3238;
+      background-color: #F7F5FF;
+      color: #202A35;
 
       font-family: 'Nunito', sans-serif;
 
-      background-image: radial-gradient(#F7C5CC 0.75px, transparent 0.75px);
+      background-image: radial-gradient(#D8C8F0 0.75px, transparent 0.75px);
 
       background-size: 26px 26px;
 
@@ -146,7 +145,7 @@
 
     .modal-backdrop {
 
-      background: rgba(58, 50, 56, 0.35);
+      background: rgba(32, 42, 53, 0.35);
 
       backdrop-filter: blur(4px);
 
@@ -163,15 +162,20 @@
 
     /* Original beagle-and-notebook visual motif */
     .beagle-mark {
-      border: 2px solid rgba(58, 50, 56, 0.12);
+      border: 2px solid rgba(32, 42, 53, 0.12);
       background:
-        linear-gradient(145deg, rgba(255, 255, 255, 0.85), rgba(255, 216, 177, 0.55)),
+        linear-gradient(145deg, rgba(255, 255, 255, 0.85), rgba(216, 200, 240, 0.55)),
         #FFFDFA;
-      box-shadow: 0 6px 16px rgba(58, 50, 56, 0.10);
+      box-shadow: 0 6px 16px rgba(32, 42, 53, 0.10);
+    }
+
+    .drawing-canvas {
+      cursor: crosshair;
+      touch-action: none;
     }
 
     :focus-visible {
-      outline: 3px solid #8A6F64;
+      outline: 3px solid #176B4D;
       outline-offset: 3px;
     }
 
